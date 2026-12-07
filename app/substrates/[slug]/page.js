@@ -13,7 +13,7 @@ export function generateStaticParams() { return SUBSTRATES.map((s) => ({ slug: s
 
 export async function generateMetadata({ params }) {
     const s = bySlug(SUBSTRATES, (await params).slug)
-    return meta({ title: s.title, description: s.description, path: `/substrates/${s.slug}/`, image: `/assets/images/dl/${s.image}-1600.webp` })
+    return meta({ title: s.title, description: s.description, path: `/substrates/${s.slug}/`, image: `/img/${s.image}-1600.webp` })
 }
 
 export default async function SubstratePage({ params }) {
@@ -28,7 +28,7 @@ export default async function SubstratePage({ params }) {
             <PageHero crumbs={crumbs} eyebrow={`Substrate · ${s.short}`} h1={s.h1} sub={s.sub} image={s.image} />
 
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <div className="dl-split">
                         <div>
                             <SectionTitle tagline="Diagnostics" title={s.diagnosticsHeading} />
@@ -43,7 +43,7 @@ export default async function SubstratePage({ params }) {
             </section>
 
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Specified systems" title={`Coating systems for ${s.name.toLowerCase()}`} />
                     <LinkCards items={s.systems.map((slug) => { const x = bySlug(SYSTEMS, slug); return { href: `/systems/${slug}/`, code: x.standard, title: x.name, text: x.card, more: "System specification" } })} />
                 </div>
@@ -51,7 +51,7 @@ export default async function SubstratePage({ params }) {
 
             {locs.length > 0 && (
                 <section className="dl-sec">
-                    <div className="container">
+                    <div className="global-container">
                         <SectionTitle tagline="Where we restore this substrate" title="Illinois markets with this roof type" />
                         <ul className="dl-checks">
                             {locs.map((l) => <li key={l.slug}><strong><Link href={`/locations/${l.slug}/`} style={{ color: "inherit" }}>{l.name}</Link>:</strong> {l.friction}</li>)}

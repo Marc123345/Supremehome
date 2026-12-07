@@ -28,7 +28,7 @@ export default function InspectionProtocol() {
             <PageHero crumbs={[{ name: "Commercial Roof Inspection Protocol", path }]} eyebrow="Path B · Long-Term Asset Restoration Assessment" h1="Commercial Roof Inspection & Restoration Feasibility Protocol"
                 sub="A documented audit that tells facility directors whether a roof can be restored, what it will take, and how restoration compares with tear-off over a 10- to 20-year horizon." image="inspector-roof" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <div className="dl-split">
                         <div>
                             <SectionTitle tagline="What the audit covers" title="Diagnostics before specification" />
@@ -54,13 +54,13 @@ export default function InspectionProtocol() {
                 </div>
             </section>
             <section className="dl-sec dl-sec--slate">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle light tagline="After the audit" title="The 5-Step Commercial Restoration Protocol" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Direct Answers" title="Commercial Roof Audit Questions" />
                     <Faq items={FAQS} />
                 </div>

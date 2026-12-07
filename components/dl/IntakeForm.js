@@ -101,13 +101,13 @@ export default function IntakeForm({ titleId = "intake-form-title", autoFocus = 
                 </>
             ) : (
                 <>
-                    <div className="row g-3">
-                        <div className="col-sm-8 dl-row">
+                    <div className="grid gap-x-4 sm:grid-cols-[2fr_1fr]">
+                        <div className="dl-row">
                             <label htmlFor="f-city">Facility City</label>
                             <input id="f-city" className="dl-input" autoComplete="address-level2" value={v.city} onChange={set("city")} aria-invalid={!!err.city} />
                             {err.city && <div className="dl-form__err">{err.city}</div>}
                         </div>
-                        <div className="col-sm-4 dl-row">
+                        <div className="dl-row">
                             <label htmlFor="f-zip">ZIP Code</label>
                             <input id="f-zip" inputMode="numeric" className="dl-input mono" autoComplete="postal-code" maxLength={5} value={v.zip} onChange={set("zip")} aria-invalid={!!err.zip} />
                             {err.zip && <div className="dl-form__err">{err.zip}</div>}

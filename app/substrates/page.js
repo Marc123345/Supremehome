@@ -20,7 +20,7 @@ export default function Substrates() {
             <PageHero crumbs={[{ name: "Substrates", path }]} eyebrow="Substrate & Coating System Selector Grid" h1="Tailored Formulations for Every Commercial Deck"
                 sub="Each Illinois roof type fails in its own way. The restoration protocol starts from the substrate: its failure mechanisms, its adhesion chemistry and the system that bonds to it." image="tpo-crew" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Diagnose by substrate" title="Primary problem and engineered solution, by deck type" />
                     <div className="dl-table-wrap">
                         <table className="dl-table">

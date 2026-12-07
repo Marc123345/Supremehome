@@ -1,5 +1,4 @@
-import "@/public/assets/css/topfloor.css"
-import "@/public/assets/css/dl.css"
+import "@/styles/globals.css"
 import { inter, spaceGrotesk, jetbrainsMono } from "@/lib/font"
 import { site } from "@/lib/site"
 import Header from "@/components/dl/Header"
@@ -23,7 +22,7 @@ export default function RootLayout({ children }) {
             <body>
                 <IntakeProvider>
                     <a href="#main" className="sr-only">Skip to content</a>
-                    <div className="page-wrapper">
+                    <div className="page-wrapper relative z-[1]">
                         <Header />
                         <main id="main">{children}</main>
                         <Footer />

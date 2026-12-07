@@ -21,13 +21,13 @@ export default function Systems() {
             <PageHero crumbs={[{ name: "Systems", path }]} eyebrow="Fluid-Applied Restoration Systems" h1="Commercial Roof Coating Systems for Illinois Facilities"
                 sub="Every system is specified after an infrared moisture survey and core cuts, matched to the substrate, ponding condition and warranty term the facility needs." image="spray-silicone" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Choose by chemistry" title="Silicone, acrylic, polyurethane and spray foam" />
                     <LinkCards items={SYSTEMS.map((s) => ({ href: `/systems/${s.slug}/`, code: s.standard, title: s.name, text: s.card, image: s.image, more: "System specification" }))} />
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Restoration vs. replacement" title="Protect Facility Capital: Fluid-Applied Restoration vs. Complete Membrane Replacement" />
                     <CompareTable />
                 </div>

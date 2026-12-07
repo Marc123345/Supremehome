@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
         title: `Commercial Roof Coating ${l.place}, IL | Fluid-Applied Restoration`,
         description: `Commercial roof coating and fluid-applied restoration in ${l.place}, Illinois for ${l.substrates} roofs. Infrared audits, silicone and urethane systems, 10- to 20-year NDL options.`,
         path: `/locations/${l.slug}/`,
-        image: `/assets/images/dl/${l.image}-1600.webp`,
+        image: `/img/${l.image}-1600.webp`,
     })
 }
 
@@ -37,7 +37,7 @@ export default async function LocationPage({ params }) {
                 sub={`Extend the service life of your ${l.primarySubstrate} roof by up to 20 years without operational interruptions, crane staging, or structural tear-off expenses.`} image={l.image} />
 
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <div className="dl-split">
                         <div>
                             <SectionTitle tagline="Unique Industrial Infrastructure Profile" title={`Restoring ${l.place} commercial roofs`} />
@@ -57,7 +57,7 @@ export default async function LocationPage({ params }) {
             </section>
 
             <section className="dl-sec dl-sec--slate">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle light tagline="Regional Climate & Code Compliance" title={`Climate and code realities in ${l.place}`}>{l.climate}</SectionTitle>
                     <ul className="dl-checks">
                         <li><strong>Energy Code:</strong> Energy cost reduction via cool-roof reflectivity compliant with the Illinois Energy Conservation Code (IECC) and the City of Chicago Cool Roof Ordinance.</li>
@@ -68,14 +68,14 @@ export default async function LocationPage({ params }) {
             </section>
 
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Common substrates here" title={`${l.place} roof types we restore`} />
                     <LinkCards items={l.substrateLinks.map((slug) => { const s = bySlug(SUBSTRATES, slug); return { href: `/substrates/${slug}/`, code: s.short, title: s.name, text: s.problem, more: "Substrate diagnostics" } })} />
                 </div>
             </section>
 
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Restoration vs. tear-off" title={`What restoration saves in ${l.county}`} />
                     <CompareTable />
                     <p style={{ marginTop: 20 }}><Link href="/illinois-commercial-roof-cost-calculator/" className="dl-btn dl-btn--outline">Model your facility in the Cap-Ex calculator</Link></p>
@@ -83,7 +83,7 @@ export default async function LocationPage({ params }) {
             </section>
 
             <section className="dl-sec dl-sec--slate">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle light tagline="Protocol" title="The 5-Step Commercial Restoration Protocol" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
@@ -91,7 +91,7 @@ export default async function LocationPage({ params }) {
 
             {cs && (
                 <section className="dl-sec">
-                    <div className="container">
+                    <div className="global-container">
                         <SectionTitle tagline="Project record" title={cs.title} />
                         <p className="dl-lead">{cs.narrative[0][1]}</p>
                         <Link href={`/case-studies/${cs.slug}/`} className="dl-btn dl-btn--outline">Read the project record</Link>
@@ -100,7 +100,7 @@ export default async function LocationPage({ params }) {
             )}
 
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Other Illinois markets" title="Nearby service areas" />
                     <LinkCards items={LOCATIONS.filter((x) => x.slug !== l.slug).map((x) => ({ href: `/locations/${x.slug}/`, code: x.county, title: x.name, text: x.substrates, more: "Market profile" }))} />
                 </div>

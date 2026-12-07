@@ -15,7 +15,7 @@ export function generateStaticParams() { return SYSTEMS.map((s) => ({ slug: s.sl
 
 export async function generateMetadata({ params }) {
     const s = bySlug(SYSTEMS, (await params).slug)
-    return meta({ title: s.title, description: s.description, path: `/systems/${s.slug}/`, image: `/assets/images/dl/${s.image}-1600.webp` })
+    return meta({ title: s.title, description: s.description, path: `/systems/${s.slug}/`, image: `/img/${s.image}-1600.webp` })
 }
 
 export default async function SystemPage({ params }) {
@@ -29,9 +29,9 @@ export default async function SystemPage({ params }) {
             <PageHero crumbs={crumbs} eyebrow={`${s.standard} · Illinois Commercial & Industrial`} h1={s.h1} sub={s.sub} image={s.image} />
 
             <section className="dl-sec">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-8 dl-prose">
+                <div className="global-container">
+                    <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                        <div className="dl-prose">
                             {s.sections.map((sec) => (
                                 <div key={sec.h}>
                                     <h2>{sec.h}</h2>
@@ -40,8 +40,8 @@ export default async function SystemPage({ params }) {
                                 </div>
                             ))}
                         </div>
-                        <aside className="col-lg-4" style={{ marginTop: 8 }}>
-                            <img src={`/assets/images/dl/${s.image}-800.webp`} alt={`${s.name} being applied to a commercial roof`} width="800" height="533" loading="lazy" style={{ width: "100%", height: "auto", display: "block", marginBottom: 20 }} />
+                        <aside className="lg:sticky lg:top-28 lg:self-start">
+                            <img src={`/img/${s.image}-800.webp`} alt={`${s.name} being applied to a commercial roof`} width="800" height="533" loading="lazy" className="mb-5 block h-auto w-full rounded-[20px]" />
                             <div className="dl-record">
                                 <div className="dl-record__head">Compatible substrates</div>
                                 <ul className="list-unstyled" style={{ margin: 0 }}>
@@ -58,7 +58,7 @@ export default async function SystemPage({ params }) {
 
             {s.spec && (
                 <section className="dl-sec dl-sec--concrete">
-                    <div className="container">
+                    <div className="global-container">
                         <SectionTitle tagline="Specification" title={s.spec.h} />
                         <SpecTable spec={s.spec} />
                     </div>
@@ -67,7 +67,7 @@ export default async function SystemPage({ params }) {
 
             {s.warranty && (
                 <section className="dl-sec">
-                    <div className="container">
+                    <div className="global-container">
                         <SectionTitle tagline="Warranty Architecture" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
                         <Checks items={s.warranty.tiers} />
                     </div>
@@ -75,21 +75,21 @@ export default async function SystemPage({ params }) {
             )}
 
             <section className="dl-sec dl-sec--slate">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle light tagline="How it is installed" title="The 5-Step Commercial Restoration Protocol" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
             </section>
 
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Direct Answers" title={`${s.name}: Questions From Facility Managers`} />
                     <Faq items={s.faqs} />
                 </div>
             </section>
 
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Other systems" title="Compare fluid-applied systems" />
                     <LinkCards items={SYSTEMS.filter((x) => x.slug !== s.slug).map((x) => ({ href: `/systems/${x.slug}/`, code: x.standard, title: x.name, text: x.card, more: "System specification" }))} />
                 </div>

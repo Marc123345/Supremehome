@@ -17,7 +17,7 @@ export default function Contact() {
             <JsonLd data={graph(breadcrumbSchema([{ name: "Contact", path }]), contractorSchema())} />
             <PageHero crumbs={[{ name: "Contact", path }]} eyebrow="Commercial & Industrial Intake" h1="Request a Commercial Site Audit" sub="Active leak? Call technical dispatch. Planning capital work? Send the facility details and an estimator will schedule the audit." image="inspector-roof" cta={false} />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <div className="dl-split" style={{ alignItems: "start" }}>
                         <IntakeForm heading="Two-Step Commercial Intake" />
                         <div>

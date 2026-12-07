@@ -30,13 +30,13 @@ export default function CalculatorPage() {
             <PageHero crumbs={[{ name: "Cost Calculator", path }]} eyebrow="Interactive Illinois Commercial Roof Cost & Tax Estimator" h1="Illinois Commercial Roof Restoration vs. Tear-Off Calculator"
                 sub="Estimate restoration investment, tear-off cost, capital avoidance and landfill diversion for your facility in under a minute." image="analytics" cta={false} />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <Calculator />
                     <p className="dl-footnote">Example: a 25,000 sq. ft. EPDM roof under a 15-Year NDL specification typically models at $85,000 – $105,000 for restoration against $235,000 – $290,000 for tear-off and new single-ply, with about 35 tons of C&amp;D waste diverted. Values provided are for preliminary structural modeling purposes.</p>
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Section 179 & Expensing Guidance" title="Commercial Tax Accounting Breakdown" />
                     <Checks items={[
                         ["Year 1 Tax Treatment", "Fluid-applied roof restorations are commonly classified as building repairs and maintenance under Treas. Reg. § 1.263(a)-3, frequently allowing facility owners to expense 100% of the project cost in the year completed."],

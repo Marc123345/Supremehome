@@ -27,7 +27,7 @@ export default function Section179() {
             <PageHero crumbs={[{ name: "Section 179 Roofing Tax Deduction", path }]} eyebrow="Federal Tax Frameworks · Treas. Reg. § 1.263(a)-3 · IRC Section 179" h1="Section 179 & Repair Expensing for Illinois Commercial Roofs"
                 sub="Why a fluid-applied restoration is frequently treated differently from a full replacement for federal tax purposes, and what to bring to your CPA." image="analytics" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <p className="dl-footnote" style={{ marginTop: 0, marginBottom: 36 }}>{CPA_DISCLAIMER}</p>
                     <div className="dl-split">
                         <div>
@@ -50,7 +50,7 @@ export default function Section179() {
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Direct Answers" title="Roof Coating Tax Questions" />
                     <Faq items={FAQS} />
                 </div>

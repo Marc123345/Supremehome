@@ -20,7 +20,7 @@ export default function Locations() {
             <PageHero crumbs={[{ name: "Locations", path }]} eyebrow="Statewide Illinois" h1="Illinois Commercial Roof Coating Service Areas"
                 sub="Greater Chicagoland, the I-80/I-55 logistics corridors, the I-88 technology corridor, Rockford, Peoria and Central Illinois." image="chicago-skyline" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <SectionTitle tagline="Location engine matrix" title="Substrates, site friction and regulatory anchors by market" />
                     <div className="dl-table-wrap">
                         <table className="dl-table">

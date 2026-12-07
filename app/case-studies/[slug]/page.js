@@ -32,7 +32,7 @@ export default async function CaseStudy({ params }) {
             <JsonLd data={graph(breadcrumbSchema(crumbs))} />
             <PageHero crumbs={crumbs} eyebrow={c.record["Geographic Coordinates"]} h1={c.title} sub={c.record["Installed Solution"]} image={c.image} />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <div className="dl-split">
                         <div>
                             <SectionTitle tagline="Project narrative" title="Facility, findings and solution" />

@@ -48,7 +48,7 @@ export function LinkCards({ items }) {
             {items.map((it) => (
                 <Link key={it.href} href={it.href} className="dl-card">
                     {it.image && (
-                        <span className="dl-card__img"><img src={`/assets/images/dl/${it.image}-800.webp`} alt="" loading="lazy" width="800" height="450" /></span>
+                        <span className="dl-card__img"><img src={`/img/${it.image}-800.webp`} alt="" loading="lazy" width="800" height="450" /></span>
                     )}
                     {it.code && <span className="dl-card__code">{it.code}</span>}
                     <h3>{it.title}</h3>

@@ -22,7 +22,7 @@ export default function CaseStudies() {
             <PageHero crumbs={[{ name: "Case Studies", path }]} eyebrow="Illinois Regional Proof & Featured Project Log" h1="Commercial Roof Restoration Project Records"
                 sub="Each record documents the facility, baseline substrate, diagnostic protocol, failure points, installed system, dry film thickness and warranty." image="spray-silicone" />
             <section className="dl-sec">
-                <div className="container">
+                <div className="global-container">
                     <p className="dl-flag" role="note">These are illustrative example records showing how Drylanders documents projects. They will be replaced with completed Drylanders jobs before launch.</p>
                     <SectionTitle tagline="Project log" title="Illinois facilities by corridor" />
                     <LinkCards items={CASE_STUDIES.map((c) => ({ href: `/case-studies/${c.slug}/`, code: c.city, title: c.title, text: `${c.record["Baseline Substrate"]}. ${c.record["Installed Solution"]}.`, image: c.image, more: "Project record" }))} />

@@ -2,9 +2,9 @@ import { TRUST_STRIP } from "@/lib/content"
 
 export default function TrustStrip() {
     return (
-        <section className="dl-trust" aria-label="Standards and compliance">
-            <div className="container">
-                <ul className="dl-trust__grid list-unstyled" style={{ margin: 0 }}>
+        <section className="bg-sand py-10" aria-label="Standards and compliance">
+            <div className="global-container">
+                <ul className="dl-trust__grid">
                     {TRUST_STRIP.map((t) => (
                         <li key={t.code} className="dl-trust__item">
                             <span className="dl-trust__code">{t.code}</span>
