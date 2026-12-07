@@ -47,7 +47,7 @@ export default function Home() {
 
             {/* 1 · Hero (Ridgeline): full-bleed photo, headline bottom-left, actions bottom-right */}
             <section className="relative isolate flex min-h-[min(88svh,820px)] items-end overflow-hidden bg-[var(--surface-dark)]">
-                <img src="/img/inspector-roof-1600.webp" alt="Roof inspector assessing a commercial low-slope roof in Illinois" width="1600" height="1067" fetchPriority="high" className="dl-kenburns absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
+                <img src="/img/hero-winter-inspection-1376.webp" srcSet="/img/hero-winter-inspection-860.webp 860w, /img/hero-winter-inspection-1376.webp 1376w" sizes="100vw" alt="Inspectors testing a snow-covered commercial flat roof in winter" width="1376" height="768" fetchPriority="high" className="dl-kenburns absolute inset-0 -z-20 h-full w-full object-cover object-[64%_center]" />
                 <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(17,17,17,0.35) 0%, rgba(17,17,17,0.2) 30%, rgba(17,17,17,0.82) 72%, rgba(17,17,17,0.94) 100%)" }} />
 
                 <div className="shell relative w-full pb-10 pt-32 lg:pb-14">
