@@ -53,7 +53,7 @@ export default function Home() {
                 <div className="shell relative py-14 lg:py-16 xl:py-20">
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                         <div className="dl-hero-in lg:col-span-7">
-                            <p className="max-w-[60ch] text-[0.72rem] font-[700] uppercase leading-[1.6] tracking-[0.16em] text-white/70 [text-wrap:balance]">
+                            <p className="max-w-[60ch] text-[0.8125rem] font-[700] uppercase leading-[1.6] tracking-[0.14em] text-white/85 [text-wrap:balance]">
                                 Engineered Fluid-Applied Roof Restoration<span aria-hidden className="text-[var(--accent-bright)]">&nbsp;|</span> Illinois Commercial &amp; Industrial Facilities
                             </p>
                             <h1 className="mt-5 font-display uppercase leading-[1] text-white [font-size:clamp(2.5rem,1.4rem+3.2vw,4.25rem)]">
@@ -78,13 +78,13 @@ export default function Home() {
                         <div className="dl-hero-tiles lg:col-span-5">
                             <div className="grid gap-px overflow-hidden rounded-[var(--r-frame)] border border-white/15 bg-white/15">
                                 <a href={site.phoneHref} className="dl-tile group block bg-[rgba(15,23,42,0.86)] p-6 transition-colors hover:bg-[rgba(15,23,42,0.97)] lg:p-7">
-                                    <span className="block text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">Path A · Urgent Leak / Active Water Infiltration</span>
+                                    <span className="block text-[0.8125rem] font-[700] uppercase tracking-[0.12em] text-[var(--accent-bright)]">Path A · Urgent Leak / Active Water Infiltration</span>
                                     <span className="mt-2 block text-[1.2rem] font-[700] text-white">Leak Diagnostic &amp; Mitigation</span>
                                     <span className="mt-1.5 block text-[0.95rem] leading-[1.55] text-white/75">Leak tracing, temporary repairs and a moisture survey.</span>
                                     <span className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-[700] text-white"><Phone size={15} className="text-[var(--accent-bright)]" /> Call {site.phoneDisplay}</span>
                                 </a>
                                 <Link href="/commercial-roof-inspection-protocol/" className="dl-tile group block bg-[rgba(15,23,42,0.86)] p-6 transition-colors hover:bg-[rgba(15,23,42,0.97)] lg:p-7">
-                                    <span className="block text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">Path B · Planned Cap-Ex / Asset Life Extension</span>
+                                    <span className="block text-[0.8125rem] font-[700] uppercase tracking-[0.12em] text-[var(--accent-bright)]">Path B · Planned Cap-Ex / Asset Life Extension</span>
                                     <span className="mt-2 block text-[1.2rem] font-[700] text-white">Long-Term Asset Restoration Assessment</span>
                                     <span className="mt-1.5 block text-[0.95rem] leading-[1.55] text-white/75">Section 179 / Treas. Reg. § 1.263(a)-3 feasibility and 10- to 20-year budget modeling.</span>
                                     <span className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-[700] text-white">See the audit protocol <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
@@ -93,7 +93,7 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <p className="mt-10 border-t border-white/15 pt-5 text-[0.82rem] leading-[1.6] text-white/65">
+                    <p className="mt-10 border-t border-white/15 pt-5 max-w-[90ch] text-[0.875rem] leading-[1.6] text-white/80">
                         Silicone to ASTM D6694 <span aria-hidden>·</span> Acrylic to ASTM D6083 <span aria-hidden>·</span> FLIR infrared moisture surveys <span aria-hidden>·</span> Core-cut verification before any coating
                     </p>
                 </div>
@@ -225,10 +225,10 @@ export default function Home() {
                             <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col bg-[var(--surface-dark)] transition-colors hover:bg-[var(--surface-dark-2)]">
                                 <span className="block aspect-[16/10] overflow-hidden"><img src={`/img/${p.image}-800.webp`} alt="" width="800" height="500" loading="lazy" className="h-full w-full object-cover opacity-90" /></span>
                                 <span className="flex flex-1 flex-col p-6 lg:p-7">
-                                    <span className="text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">{p.topic} · {p.readMinutes} min read</span>
+                                    <span className="text-[0.8125rem] font-[700] uppercase tracking-[0.12em] text-[var(--accent-bright)]">{p.topic} · {p.readMinutes} min read</span>
                                     <span className="mt-2 block text-[1.2rem] font-[700] leading-[1.3] text-white">{p.title}</span>
                                     <span className="mt-2 block text-[0.95rem] leading-[1.6] text-white/70">{p.excerpt}</span>
-                                    <span className="mt-auto pt-5 text-[0.85rem] text-white/50"><time dateTime={p.date}>{formatDate(p.date)}</time></span>
+                                    <span className="mt-auto pt-5 text-[0.875rem] text-white/75"><time dateTime={p.date}>{formatDate(p.date)}</time></span>
                                 </span>
                             </Link>
                         ))}

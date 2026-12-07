@@ -13,7 +13,7 @@ export default function Logo({ light = false, size = "md" }) {
             </span>
             <span className="leading-none">
                 <span className={`block font-display uppercase tracking-[0.02em] ${big ? "text-[2rem]" : "text-[1.75rem]"}`}>Drylanders</span>
-                <span className={`mt-0.5 block text-[0.66rem] font-bold uppercase tracking-[0.16em] ${light ? "text-white/60" : "text-[var(--text-muted)]"}`}>Roofing &amp; Tuckpointing</span>
+                <span className={`mt-0.5 block text-[0.72rem] font-bold uppercase tracking-[0.14em] ${light ? "text-white/80" : "text-[var(--text-muted)]"}`}>Roofing &amp; Tuckpointing</span>
             </span>
         </span>
     )
