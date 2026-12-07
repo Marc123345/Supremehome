@@ -1,22 +1,9 @@
 import Link from "next/link"
+import ProcessStepper from "./ProcessStepper"
 
-// Process spine ("From assessment to closeout").
+// Five-step process: interactive stepper (components/dl/ProcessStepper.js).
 export function ProtocolSteps({ steps }) {
-    return (
-        <ol className="dl-spine">
-            {steps.map((s, i) => (
-                <li key={s.phase}>
-                    <span className="dl-spine__n" aria-hidden="true">{i + 1}</span>
-                    <div className="pt-0.5">
-                        <span className="dl-spine__phase">{s.phase} · {s.name}</span>
-                        <h3>{s.title}</h3>
-                        <p>{s.text}</p>
-                        <ul className="dl-tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                    </div>
-                </li>
-            ))}
-        </ol>
-    )
+    return <ProcessStepper steps={steps} />
 }
 
 // Numbered index as an accordion: titles always visible, detail one click away.

@@ -237,26 +237,29 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* 7 · Section D: what the audit looks at + the 5-step protocol spine */}
+            {/* 7 · What the audit checks, then the five-step process (full-width stepper) */}
             <section className="dl-sec">
                 <div className="shell">
-                    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-                        <div className="lg:col-span-5">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+                        <div className="lg:col-span-6">
                             <p className="dl-eyebrow">What we check</p>
                             <h2 className="dl-h2 dl-h2--minor">We diagnose before we prescribe</h2>
-                            <div className="mt-7 aspect-[16/10] overflow-hidden rounded-[var(--r-frame)]">
-                                <img src="/img/projects/p2-before-800.webp" alt="Flat roof with seams and vents detailed before coating" width="800" height="919" loading="lazy" className="h-full w-full object-cover" />
-                            </div>
                             <ul className="dl-checks mt-7">
                                 {AUDIT_CRITERIA.map((c) => <li key={c}><span>{c}</span></li>)}
                             </ul>
                             <Link href="/commercial-roof-inspection-protocol/" className="dl-link mt-5">See the full inspection process</Link>
                         </div>
-                        <div className="lg:col-span-7">
-                            <p className="dl-eyebrow">How it works</p>
-                            <h2 className="dl-h2 dl-h2--minor mb-8">Five steps from inspection to handover</h2>
-                            <ProtocolSteps steps={PROTOCOL} />
+                        <div className="lg:col-span-6">
+                            <div className="aspect-[4/3] overflow-hidden rounded-[var(--r-frame)]">
+                                <img src="/img/projects/p1-before-800.webp" alt="Flat roof beside a shingle roof with seams and edges sealed before coating" width="800" height="1067" loading="lazy" className="h-full w-full object-cover" />
+                            </div>
                         </div>
+                    </div>
+
+                    <div className="mt-20">
+                        <p className="dl-eyebrow">How it works</p>
+                        <h2 className="dl-h2 dl-h2--minor mb-8">Five steps from inspection to handover</h2>
+                        <ProtocolSteps steps={PROTOCOL} />
                     </div>
                 </div>
             </section>
