@@ -5,6 +5,7 @@ import SectionTitle from "@/components/dl/SectionTitle"
 import CtaBand from "@/components/dl/CtaBand"
 import JsonLd from "@/components/dl/JsonLd"
 import Link from "next/link"
+import Selector from "@/components/dl/Selector"
 
 const path = "/substrates/"
 export const metadata = meta({
@@ -21,22 +22,20 @@ export default function Substrates() {
                 sub="Each Illinois roof type fails in its own way. The restoration protocol starts from the substrate: its failure mechanisms, its adhesion chemistry and the system that bonds to it." image="tpo-crew" />
             <section className="dl-sec">
                 <div className="global-container">
-                    <SectionTitle tagline="Diagnose by substrate" title="Primary problem and engineered solution, by deck type" />
-                    <div className="dl-table-wrap">
-                        <table className="dl-table">
-                            <caption className="sr-only">Substrate problems and engineered solutions</caption>
-                            <thead><tr><th scope="col">Substrate</th><th scope="col">Primary Problem</th><th scope="col">Engineered Solution</th></tr></thead>
-                            <tbody>
-                                {SUBSTRATES.map((s) => (
-                                    <tr key={s.slug}>
-                                        <th scope="row"><Link href={`/substrates/${s.slug}/`} style={{ color: "var(--ink)" }}>{s.name} →</Link></th>
-                                        <td>{s.problem}</td>
-                                        <td className="is-good">{s.solution}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                    <SectionTitle tagline="Diagnose by substrate" title="Pick your roof type" />
+                    <Selector label="Roof substrates" items={SUBSTRATES.map((s) => ({
+                        id: s.slug, label: s.name, sub: s.short,
+                        body: (
+                            <div className="dl-sel__body">
+                                <div className="dl-sel__img"><img src={`/img/${s.image}-800.webp`} alt="" width="800" height="533" loading="lazy" /></div>
+                                <div className="dl-sel__pair">
+                                    <div className="dl-sel__block is-problem"><span className="dl-sel__k">Primary problem</span><p>{s.problem}</p></div>
+                                    <div className="dl-sel__block is-fix"><span className="dl-sel__k">Engineered solution</span><p>{s.solution}</p></div>
+                                </div>
+                                <Link href={`/substrates/${s.slug}/`} className="dl-btn dl-btn--dark">{s.name} diagnostics &amp; protocol →</Link>
+                            </div>
+                        ),
+                    }))} />
                 </div>
             </section>
             <CtaBand />

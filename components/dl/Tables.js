@@ -1,22 +1,67 @@
+// Visual replacements for the old spec tables.
 
-export function SpecTable({ spec }) {
+const nums = (s) => (String(s).match(/\d+(?:\.\d+)?/g) || []).map(Number)
+
+// ASTM property cards. spec: { cols, rows: [property, method, minimum, typical?], note }
+// With a "typical" column, each card shows a gauge: typical product range (amber band)
+// against the ASTM minimum/maximum (marker). Without it, the ASTM value is shown large.
+export function SpecCards({ spec }) {
+    const hasTypical = spec.cols.length === 4
     return (
         <>
-            <div className="dl-table-wrap">
-                <table className="dl-table">
-                    <caption className="sr-only">{spec.h}</caption>
-                    <thead><tr>{spec.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-                    <tbody>
-                        {spec.rows.map((r) => (
-                            <tr key={r[0]}>
-                                <th scope="row">{r[0]}</th>
-                                {r.slice(1).map((c, i) => <td key={i} className={`mono ${i === r.length - 2 && spec.cols.length === 4 ? "is-good" : ""}`}>{c}</td>)}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+            <ul className="dl-spec">
+                {spec.rows.map(([prop, method, min, typ]) => {
+                    const lowerBetter = /^max/i.test(min) || /^</.test(String(typ || ""))
+                    const m = nums(min)[0]
+                    let t = nums(typ || "")
+                    if (typ && /^</.test(typ)) t = [0, t[0]]
+                    const gauge = hasTypical && m !== undefined && t.length
+                    const top = gauge ? Math.max(m, ...t) * 1.18 : 0
+                    const pc = (v) => `${(v / top) * 100}%`
+                    return (
+                        <li key={prop} className="dl-spec__card" data-reveal>
+                            <div className="dl-spec__head">
+                                <h3>{prop}</h3>
+                                <span className="dl-spec__method">{method}</span>
+                            </div>
+                            <p className="dl-spec__value">{hasTypical ? typ : min}</p>
+                            <p className="dl-spec__caption">{hasTypical ? "Typical high-solids product range" : "ASTM D6083 published minimum"}</p>
+                            {gauge && (
+                                <div className="dl-spec__gauge" aria-hidden="true">
+                                    <span className="dl-spec__band" style={{ left: pc(t.length > 1 ? t[0] : 0), width: pc(t.length > 1 ? t[1] - t[0] : t[0]) }} />
+                                    <span className="dl-spec__min" style={{ left: pc(m) }} />
+                                </div>
+                            )}
+                            {hasTypical && (
+                                <p className="dl-spec__std"><span className="dl-spec__dot" aria-hidden="true" />ASTM {lowerBetter ? "maximum" : "minimum"}: <strong>{min.replace(/^(Minimum|Maximum)\s*/i, "")}</strong>{lowerBetter ? " (lower is better)" : ""}</p>
+                            )}
+                        </li>
+                    )
+                })}
+            </ul>
             {spec.note && <p className="dl-footnote">{spec.note}</p>}
         </>
+    )
+}
+
+// Dry-film-thickness tiers as three cards with a thickness bar. tiers: [label, text]
+export function TierCards({ tiers }) {
+    const mils = tiers.map(([, d]) => Math.max(...nums(d).filter((n) => n < 100).slice(0, 2)))
+    const top = Math.max(...mils)
+    return (
+        <ol className="dl-tiers">
+            {tiers.map(([label, d], i) => {
+                const [, years] = label.match(/(\d+)/) || []
+                return (
+                    <li key={label} className="dl-tiers__card" data-reveal>
+                        <span className="dl-tiers__years"><strong>{years}</strong> yr</span>
+                        <h3>{label}</h3>
+                        <div className="dl-tiers__bar" aria-hidden="true"><span style={{ width: `${(mils[i] / top) * 100}%` }} /></div>
+                        <p className="dl-tiers__mils"><strong>{d.match(/(\d+(?: to \d+)?) Dry Mils/)?.[1] || mils[i]}</strong> dry mils minimum</p>
+                        <p className="dl-tiers__text">{d}</p>
+                    </li>
+                )
+            })}
+        </ol>
     )
 }

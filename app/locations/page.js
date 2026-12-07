@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Selector from "@/components/dl/Selector"
 import { meta, graph, breadcrumbSchema } from "@/lib/seo"
 import { LOCATIONS } from "@/lib/content"
 import PageHero from "@/components/dl/PageHero"
@@ -21,21 +22,21 @@ export default function Locations() {
                 sub="Greater Chicagoland, the I-80/I-55 logistics corridors, the I-88 technology corridor, Rockford, Peoria and Central Illinois." image="chicago-skyline" />
             <section className="dl-sec">
                 <div className="global-container">
-                    <SectionTitle tagline="Location engine matrix" title="Substrates, site friction and regulatory anchors by market" />
-                    <div className="dl-table-wrap">
-                        <table className="dl-table">
-                            <caption className="sr-only">Illinois metro markets</caption>
-                            <thead><tr><th scope="col">Metro Market / Corridor</th><th scope="col">Core Industrial Substrates</th><th scope="col">Regional Climate &amp; Site Friction Triggers</th><th scope="col">Key Local Regulatory &amp; Environmental Anchors</th></tr></thead>
-                            <tbody>
-                                {LOCATIONS.map((l) => (
-                                    <tr key={l.slug}>
-                                        <th scope="row"><Link href={`/locations/${l.slug}/`} style={{ color: "var(--ink)" }}>{l.name} →</Link></th>
-                                        <td>{l.substrates}</td><td>{l.friction}</td><td>{l.anchors}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                    <SectionTitle tagline="Choose a market" title="Roof types, site challenges and local rules by market" />
+                    <Selector label="Illinois markets" items={LOCATIONS.map((l) => ({
+                        id: l.slug, label: l.name, sub: l.county,
+                        body: (
+                            <div className="dl-sel__body">
+                                <div className="dl-sel__img"><img src={`/img/${l.image}-800.webp`} alt="" width="800" height="533" loading="lazy" /></div>
+                                <dl className="dl-sel__facts">
+                                    <div><dt>Common roof types</dt><dd>{l.substrates}</dd></div>
+                                    <div><dt>Climate &amp; site challenges</dt><dd>{l.friction}</dd></div>
+                                    <div><dt>Local regulatory &amp; environmental notes</dt><dd>{l.anchors}</dd></div>
+                                </dl>
+                                <Link href={`/locations/${l.slug}/`} className="dl-btn dl-btn--dark">{l.name} market profile →</Link>
+                            </div>
+                        ),
+                    }))} />
                 </div>
             </section>
             <CtaBand />

@@ -4,8 +4,8 @@ import { meta, graph, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/s
 import { SYSTEMS, SUBSTRATES, PROTOCOL, bySlug } from "@/lib/content"
 import PageHero from "@/components/dl/PageHero"
 import SectionTitle from "@/components/dl/SectionTitle"
-import { SpecTable } from "@/components/dl/Tables"
-import { Checks, LinkCards, ProtocolSteps } from "@/components/dl/Blocks"
+import { SpecCards, TierCards } from "@/components/dl/Tables"
+import { Checks, LinkCards, ProtocolSteps, MoreText } from "@/components/dl/Blocks"
 import Faq from "@/components/dl/Faq"
 import CtaBand from "@/components/dl/CtaBand"
 import JsonLd from "@/components/dl/JsonLd"
@@ -35,7 +35,7 @@ export default async function SystemPage({ params }) {
                             {s.sections.map((sec) => (
                                 <div key={sec.h}>
                                     <h2>{sec.h}</h2>
-                                    {sec.paras?.map((p, i) => <p key={i}>{p}</p>)}
+                                    <MoreText paras={sec.paras} />
                                     {sec.bullets && <Checks items={sec.bullets} />}
                                 </div>
                             ))}
@@ -60,7 +60,7 @@ export default async function SystemPage({ params }) {
                 <section className="dl-sec dl-sec--concrete">
                     <div className="global-container">
                         <SectionTitle tagline="Specification" title={s.spec.h} />
-                        <SpecTable spec={s.spec} />
+                        <SpecCards spec={s.spec} />
                     </div>
                 </section>
             )}
@@ -69,7 +69,7 @@ export default async function SystemPage({ params }) {
                 <section className="dl-sec">
                     <div className="global-container">
                         <SectionTitle tagline="Thickness Specification" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
-                        <Checks items={s.warranty.tiers} />
+                        <TierCards tiers={s.warranty.tiers} />
                     </div>
                 </section>
             )}

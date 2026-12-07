@@ -19,20 +19,44 @@ export function ProtocolSteps({ steps }) {
     )
 }
 
-// Numbered index (CapabilityIndex). items: [title, text]
-export function Checks({ items }) {
+// Numbered index as an accordion: titles always visible, detail one click away.
+// Native <details>, so it works without JS and the text stays in the HTML. First item open.
+// items: [title, text]
+export function Checks({ items, openFirst = true }) {
     return (
         <ol className="dl-index">
             {items.map(([t, d], i) => (
                 <li key={t}>
-                    <span className="dl-index__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                        <h3>{t}</h3>
+                    <details open={openFirst && i === 0}>
+                        <summary>
+                            <span className="dl-index__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                            <h3>{t}</h3>
+                            <span className="dl-index__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14"><path d="M12 5v14M5 12h14" strokeLinecap="round" /></svg>
+                            </span>
+                        </summary>
                         <p>{d}</p>
-                    </div>
+                    </details>
                 </li>
             ))}
         </ol>
+    )
+}
+
+// Long prose: first paragraph visible, the rest behind "Keep reading".
+export function MoreText({ paras, className = "" }) {
+    if (!paras?.length) return null
+    const [first, ...rest] = paras
+    return (
+        <div className={className}>
+            <p>{first}</p>
+            {rest.length > 0 && (
+                <details className="dl-more">
+                    <summary><span className="dl-more__open">Keep reading</span><span className="dl-more__close">Show less</span></summary>
+                    {rest.map((p, i) => <p key={i}>{p}</p>)}
+                </details>
+            )}
+        </div>
     )
 }
 
