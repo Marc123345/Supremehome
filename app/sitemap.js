@@ -9,7 +9,7 @@ export default function sitemap() {
         "/illinois-commercial-roof-cost-calculator/",
         "/locations/", ...LOCATIONS.map((l) => `/locations/${l.slug}/`),
         "/commercial-roof-inspection-protocol/", "/section-179-roofing-tax-deduction-illinois/", "/contact/",
-        "/blog/", ...POSTS.map((p) => `/blog/${p.slug}/`),
+        "/projects/", "/blog/", ...POSTS.map((p) => `/blog/${p.slug}/`),
     ]
     return paths.map((p) => ({ url: site.url + p, changeFrequency: "monthly", priority: p === "/" ? 1 : 0.7 }))
 }

@@ -6,6 +6,7 @@ export const NAV = [
     { label: "Systems", href: "/systems/" },
     { label: "Substrates", href: "/substrates/" },
     { label: "Cost Calculator", href: "/illinois-commercial-roof-cost-calculator/" },
+    { label: "Our Work", href: "/projects/" },
     { label: "Blog", href: "/blog/" },
     { label: "Locations", href: "/locations/" },
     { label: "Inspection Protocol", href: "/commercial-roof-inspection-protocol/" },

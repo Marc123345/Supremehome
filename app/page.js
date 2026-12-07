@@ -12,6 +12,8 @@ import CtaBand from "@/components/dl/CtaBand"
 import IntakeForm from "@/components/dl/IntakeForm"
 import JsonLd from "@/components/dl/JsonLd"
 import { ProtocolSteps, Checks } from "@/components/dl/Blocks"
+import BeforeAfter from "@/components/dl/BeforeAfter"
+import { PROJECTS } from "@/lib/projects"
 
 export const metadata = meta({
     title: "Commercial Roof Coating Illinois | Drylanders Roofing & Tuckpointing",
@@ -118,6 +120,30 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* 3b · Recent Drylanders work: real job photos */}
+            <section className="dl-sec dl-sec--concrete" aria-labelledby="work-heading">
+                <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+                    <div className="lg:col-span-5">
+                        <p className="dl-eyebrow">Recent Drylanders Work</p>
+                        <h2 id="work-heading" className="dl-h2">Before and after, from our own crews</h2>
+                        <p className="mt-5 max-w-[56ch] text-[var(--t-lead)] leading-[1.6] text-[var(--text-muted)]">
+                            Seams and edges sealed first, then the full roof coated. Drag the slider to see the same flat roof before and after.
+                        </p>
+                        <ul className="mt-7 grid grid-cols-3 gap-3">
+                            {[["p2-after", "Coated flat roof on a brick building"], ["p3-coating", "White coating being rolled on a long flat roof"], ["p4-torch", "Torch-applied membrane on a roof replacement"]].map(([src, alt]) => (
+                                <li key={src} className="aspect-square overflow-hidden rounded-[var(--r-frame)]">
+                                    <img src={`/img/projects/${src}-800.webp`} alt={alt} width="800" height="800" loading="lazy" className="h-full w-full object-cover" />
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href="/projects/" className="dl-btn dl-btn--dark mt-8">See all project photos</Link>
+                    </div>
+                    <div className="lg:col-span-7">
+                        <BeforeAfter {...PROJECTS[0].beforeAfter} className="mx-auto max-w-[480px]" />
+                    </div>
+                </div>
+            </section>
+
             {/* 4 · Section B: failure mechanisms vs engineering solution, as two coequal panels */}
             <section className="dl-sec dl-sec--concrete">
                 <div className="shell">
@@ -221,7 +247,7 @@ export default function Home() {
                             <p className="dl-eyebrow">What the audit evaluates</p>
                             <h2 className="dl-h2 dl-h2--minor">Diagnostics before specification</h2>
                             <div className="mt-7 aspect-[16/10] overflow-hidden rounded-[var(--r-frame)]">
-                                <img src="/img/crew-detailing-800.webp" alt="Crew detailing seams and penetrations on a commercial roof" width="800" height="500" loading="lazy" className="h-full w-full object-cover" />
+                                <img src="/img/projects/p2-before-800.webp" alt="Flat roof with seams and vents detailed before coating" width="800" height="919" loading="lazy" className="h-full w-full object-cover" />
                             </div>
                             <ul className="dl-checks mt-7">
                                 {AUDIT_CRITERIA.map((c) => <li key={c}><span>{c}</span></li>)}

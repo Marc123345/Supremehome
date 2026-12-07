@@ -63,6 +63,7 @@ export default function Footer() {
                             <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Resources</h3>
                             <ul className="space-y-1">
                                 {RESOURCES.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>{i.label}</Link></li>)}
+                                <li><Link href="/projects/" className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>Our Work</Link></li>
                                 <li><Link href="/blog/" className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>Blog</Link></li>
                                 <li><Link href="/contact/" className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>Contact</Link></li>
                             </ul>
