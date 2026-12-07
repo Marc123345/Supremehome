@@ -3,7 +3,7 @@ import { SYSTEMS } from "@/lib/content"
 import PageHero from "@/components/dl/PageHero"
 import SectionTitle from "@/components/dl/SectionTitle"
 import { LinkCards } from "@/components/dl/Blocks"
-import { CompareTable } from "@/components/dl/Tables"
+import CapexCompare from "@/components/dl/CapexCompare"
 import CtaBand from "@/components/dl/CtaBand"
 import JsonLd from "@/components/dl/JsonLd"
 
@@ -29,7 +29,7 @@ export default function Systems() {
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
                     <SectionTitle tagline="Restoration vs. replacement" title="Protect Facility Capital: Fluid-Applied Restoration vs. Complete Membrane Replacement" />
-                    <CompareTable />
+                    <CapexCompare />
                 </div>
             </section>
             <CtaBand />

@@ -5,7 +5,7 @@ import { meta, graph, contractorSchema, websiteSchema, faqSchema } from "@/lib/s
 import { FREEZE_THAW, HOME_FAQS, PROTOCOL, SUBSTRATES, SYSTEMS, LOCATIONS } from "@/lib/content"
 import { POSTS, formatDate } from "@/lib/blog"
 import SectionTitle from "@/components/dl/SectionTitle"
-import { CompareTable } from "@/components/dl/Tables"
+import CapexCompare from "@/components/dl/CapexCompare"
 import Faq from "@/components/dl/Faq"
 import CtaButton from "@/components/dl/CtaButton"
 import CtaBand from "@/components/dl/CtaBand"
@@ -113,10 +113,7 @@ export default function Home() {
                             </p>
                         </div>
                     </div>
-                    <CompareTable />
-                    <p id="offer-basis" className="dl-footnote mt-6 max-w-[90ch] scroll-mt-28">
-                        *Savings figure based on typical Illinois installed costs of $2.50–$5.50 per sq. ft. for restoration versus $8.50–$16.50+ per sq. ft. for tear-off and replacement on comparable roofs. Not every roof qualifies for restoration; eligibility, scope and price are confirmed after an on-site assessment, and your cost may differ.
-                    </p>
+                    <CapexCompare />
                 </div>
             </section>
 

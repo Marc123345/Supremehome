@@ -7,7 +7,7 @@ import { POSTS } from "@/lib/blog"
 import PageHero from "@/components/dl/PageHero"
 import SectionTitle from "@/components/dl/SectionTitle"
 import { LinkCards, ProtocolSteps } from "@/components/dl/Blocks"
-import { CompareTable } from "@/components/dl/Tables"
+import CapexCompare from "@/components/dl/CapexCompare"
 import CtaBand from "@/components/dl/CtaBand"
 import JsonLd from "@/components/dl/JsonLd"
 
@@ -78,7 +78,7 @@ export default async function LocationPage({ params }) {
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
                     <SectionTitle tagline="Restoration vs. tear-off" title={`What restoration saves in ${l.county}`} />
-                    <CompareTable />
+                    <CapexCompare />
                     <p style={{ marginTop: 20 }}><Link href="/illinois-commercial-roof-cost-calculator/" className="dl-btn dl-btn--outline">Model your facility in the Cap-Ex calculator</Link></p>
                 </div>
             </section>
