@@ -1,61 +1,100 @@
 import Link from "next/link"
-import Logo from "./Logo"
+import { Phone, Mail, MapPin, ArrowRight } from "lucide-react"
 import { site } from "@/lib/site"
-import { SYSTEMS, SUBSTRATES, LOCATIONS } from "@/lib/content"
+import { FOOTER_SYSTEMS, FOOTER_SUBSTRATES, FOOTER_LOCATIONS, RESOURCES } from "./nav"
+import Logo from "./Logo"
+import { LEGAL_LINKS } from "./LegalPage"
 
-// Azzle Footer_03: giant "Let's talk" split heading, three contact tiles, link columns.
-const col = "flex flex-col gap-y-5"
-const h = "font-display text-[19px] font-semibold tracking-normal text-white"
-const ul = "m-0 flex list-none flex-col gap-y-2.5 p-0 text-[15.5px]"
-const a = "text-[#CBD5E1] hover:text-amber-light"
-const tile = "block rounded-[10px] bg-slate-2 px-8 py-5 text-center font-display text-[18px] font-bold leading-[1.33] text-white transition-all duration-300 hover:bg-amber-dark xl:text-[22px]"
-
+// Supremehome footer: split panel (slate left, white right) over a solid accent bottom bar,
+// with the two-line display tagline above the closing action.
 export default function Footer() {
+    const year = new Date().getFullYear()
+    const link = "inline-flex min-h-[32px] items-center text-[1rem] transition-colors"
+
     return (
-        <footer className="bg-slate text-[#CBD5E1]">
-            <div className="py-20 xl:py-[120px]">
-                <div className="global-container">
-                    <div className="grid items-center gap-8 md:grid-cols-2">
-                        <h2 className="font-display text-[56px] font-medium leading-none text-white md:text-[80px] xl:text-[110px]">Let&rsquo;s talk</h2>
-                        <p className="text-lg font-semibold leading-[1.4] text-white md:text-xl lg:text-2xl">
-                            Book a documented roof condition audit: infrared moisture survey, core cuts and a written restoration vs. tear-off comparison for your facility.
-                        </p>
+        <footer>
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+                <div className="px-[var(--gutter)] py-14 text-white lg:py-20" style={{ background: "var(--surface-dark)" }}>
+                    <div className="mb-8"><Logo light size="lg" /></div>
+                    <p className="mb-10 max-w-md text-[1.02rem] leading-[1.75] text-white/85">
+                        Fluid-applied commercial and industrial roof restoration across Illinois. Infrared moisture surveys and core cuts first, then the silicone, acrylic or urethane system the roof can actually support.
+                    </p>
+
+                    <div className="grid gap-10 sm:grid-cols-2">
+                        <div>
+                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Systems</h3>
+                            <ul className="space-y-1">
+                                {FOOTER_SYSTEMS.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-white/85 hover:text-white`}>{i.label}</Link></li>)}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Substrates</h3>
+                            <ul className="space-y-1">
+                                {FOOTER_SUBSTRATES.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-white/85 hover:text-white`}>{i.label}</Link></li>)}
+                            </ul>
+                        </div>
                     </div>
-                    <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-3">
-                        <a href={`mailto:${site.email}`} className={`${tile} break-all`}>{site.email}</a>
-                        <a href={site.phoneHref} className={`${tile} font-mono`}>{site.phoneDisplay}</a>
-                        <address className={`${tile} not-italic`}>{site.address.street}, {site.address.city}</address>
+
+                    <div className="mt-12 space-y-4 text-[1rem]">
+                        <div className="flex items-start gap-3">
+                            <MapPin size={16} className="mt-1 shrink-0" />
+                            <span>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <Phone size={16} className="shrink-0" />
+                            <a href={site.phoneHref} className="hover:underline">{site.phoneDisplay}</a>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <Mail size={16} className="shrink-0" />
+                            <a href={`mailto:${site.email}`} className="break-all hover:underline">{site.email}</a>
+                        </div>
                     </div>
                 </div>
 
-                <div className="global-container mt-20">
-                    <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-                        <div className={`${col} max-w-sm`}>
-                            <Logo light />
-                            <p className="m-0 text-[15.5px] leading-[1.7]">Fluid-applied commercial and industrial roof restoration across Greater Chicagoland, the I-80/I-55 logistics corridors, Rockford, Peoria and Central Illinois.</p>
-                            <address className="text-[15px] not-italic leading-[1.8]">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</address>
-                        </div>
-                        <div className={col}><h3 className={h}>Systems</h3><ul className={ul}>{SYSTEMS.map((s) => <li key={s.slug}><Link className={a} href={`/systems/${s.slug}/`}>{s.name}</Link></li>)}</ul></div>
-                        <div className={col}><h3 className={h}>Substrates</h3><ul className={ul}>{SUBSTRATES.map((s) => <li key={s.slug}><Link className={a} href={`/substrates/${s.slug}/`}>{s.name}</Link></li>)}</ul></div>
-                        <div className={col}><h3 className={h}>Locations</h3><ul className={ul}>{LOCATIONS.map((l) => <li key={l.slug}><Link className={a} href={`/locations/${l.slug}/`}>{l.name}</Link></li>)}</ul></div>
-                        <div className={col}>
-                            <h3 className={h}>Resources</h3>
-                            <ul className={ul}>
-                                <li><Link className={a} href="/illinois-commercial-roof-cost-calculator/">Illinois Cap-Ex Calculator</Link></li>
-                                <li><Link className={a} href="/commercial-roof-inspection-protocol/">Roof Inspection Protocol</Link></li>
-                                <li><Link className={a} href="/section-179-roofing-tax-deduction-illinois/">Section 179 Roofing Tax Guide</Link></li>
-                                <li><Link className={a} href="/case-studies/">Case Studies</Link></li>
-                                <li><Link className={a} href="/contact/">Contact</Link></li>
+                <div className="flex flex-col bg-white px-[var(--gutter)] py-14 lg:py-20">
+                    <div className="grid gap-10 sm:grid-cols-2">
+                        <div>
+                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Illinois markets</h3>
+                            <ul className="space-y-1">
+                                {FOOTER_LOCATIONS.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>{i.label}</Link></li>)}
                             </ul>
+                        </div>
+                        <div>
+                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Resources</h3>
+                            <ul className="space-y-1">
+                                {RESOURCES.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>{i.label}</Link></li>)}
+                                <li><Link href="/blog/" className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>Blog</Link></li>
+                                <li><Link href="/contact/" className={`${link} text-[var(--text-muted)] hover:text-[var(--accent)]`}>Contact</Link></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div className="mt-auto pt-12">
+                        <div className="border-t border-[var(--border)] pt-10">
+                            <p className="font-display uppercase" style={{ fontSize: "clamp(28px, 3vw, 42px)", lineHeight: 1.08 }}>
+                                Assess first.
+                                <br />
+                                <span className="text-[var(--accent)]">Restore where it makes sense.</span>
+                            </p>
+                            <Link href="/contact/" className="group mt-7 inline-flex items-center gap-2.5 text-[1rem] font-bold text-[var(--accent)]">
+                                Request a commercial site audit
+                                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                            </Link>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="border-t border-white/10">
-                <div className="global-container flex flex-col justify-between gap-2 py-6 text-[13.5px] text-[#94A3B8] md:flex-row">
-                    <span>© 2026 {site.name}. Commercial &amp; industrial roofing, Illinois.</span>
-                    <span>Tax references are general information, not tax advice. Consult your CPA.</span>
+
+            <div className="flex flex-col items-start justify-between gap-3 bg-[var(--accent)] px-[var(--gutter)] py-5 text-white sm:flex-row sm:items-center">
+                <div className="text-[0.95rem]">
+                    <p>© {year} {site.name}. All rights reserved.</p>
+                    <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                        {LEGAL_LINKS.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-[28px] items-center underline underline-offset-2 hover:no-underline">{l.label}</Link></li>)}
+                    </ul>
                 </div>
+                <p className="max-w-2xl text-[0.95rem] sm:text-right">
+                    Cost ranges and tax notes on this site are for preliminary planning. Final scope and pricing follow an on-site audit; confirm tax treatment with your CPA. <Link href="/disclaimer/" className="underline underline-offset-2">Full disclaimer</Link>.
+                </p>
             </div>
         </footer>
     )

@@ -1,195 +1,283 @@
 import Link from "next/link"
+import { Phone, ArrowRight } from "lucide-react"
 import { site } from "@/lib/site"
 import { meta, graph, contractorSchema, websiteSchema, faqSchema } from "@/lib/seo"
-import { FREEZE_THAW, HOME_FAQS, PROTOCOL, SUBSTRATES, SYSTEMS, LOCATIONS, CASE_STUDIES } from "@/lib/content"
-import TrustStrip from "@/components/dl/TrustStrip"
+import { FREEZE_THAW, HOME_FAQS, PROTOCOL, SUBSTRATES, SYSTEMS, LOCATIONS } from "@/lib/content"
+import { POSTS, formatDate } from "@/lib/blog"
 import SectionTitle from "@/components/dl/SectionTitle"
 import { CompareTable } from "@/components/dl/Tables"
 import Faq from "@/components/dl/Faq"
 import CtaButton from "@/components/dl/CtaButton"
+import CtaBand from "@/components/dl/CtaBand"
 import IntakeForm from "@/components/dl/IntakeForm"
 import JsonLd from "@/components/dl/JsonLd"
-import { ProtocolSteps, CaseRecord, Checks } from "@/components/dl/Blocks"
+import { ProtocolSteps, Checks } from "@/components/dl/Blocks"
 
 export const metadata = meta({
     title: "Commercial Roof Coating Illinois | Drylanders Roofing & Tuckpointing",
     description:
-        "Fluid-applied commercial roof restoration across Illinois. Silicone, acrylic and urethane systems at typically 50%–70% lower capital cost than tear-off, with 10- to 20-year manufacturer NDL warranties.",
+        "Fluid-applied commercial roof restoration across Illinois. Silicone, acrylic and urethane restoration systems, specified after an infrared moisture survey, typically 50–75% less than a full tear-off and replacement.",
     path: "/",
 })
 
-const elk = CASE_STUDIES[0]
 
+const AUDIT_CRITERIA = [
+    "Subsurface moisture in the insulation, mapped by infrared and confirmed by core cuts",
+    "Seams, laps, fasteners, flashings, curbs, drains and parapet transitions",
+    "Ponding water that stays beyond 48 hours, and the deflections that hold it",
+    "Prior repairs and coatings, and their compatibility with the system under consideration",
+    "Coating thickness needed for the service life the facility is budgeting for",
+]
+
+/**
+ * Homepage, laid out on the Supremehome sequence:
+ *   1 hero (dark photo, left-weighted scrim)   6 blog guides (the dark band)
+ *   2 (standards strip removed Dec 2026)       7 audit criteria + process spine
+ *   3 restoration vs tear-off                  8 buyer questions
+ *   4 failure vs solution (coequal panels)     9 coverage + intake
+ *   5 substrate index + systems               10 final CTA (the only amber band)
+ * Copy is the spec's Section 2, verbatim where the spec scripts it.
+ */
 export default function Home() {
     return (
         <>
             <JsonLd data={graph(contractorSchema(), websiteSchema(), faqSchema(HOME_FAQS, "/"))} />
 
-            {/* Hero: Azzle Home 3 split headline + full-width image, spec dual commercial pathing */}
-            <section className="dl-hero">
-                <div className="global-container">
-                    <p className="dl-eyebrow">Engineered Fluid-Applied Roof Restoration | Illinois Commercial &amp; Industrial Facilities</p>
-                    <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.7fr)_1fr] lg:gap-14">
-                        <h1>Stop Illinois Freeze-Thaw Roof Leaks. Avoid Capital-Intensive Tear-Offs.</h1>
-                        <div className="flex flex-col gap-7">
-                            <p className="dl-hero__sub m-0">
-                                Extend commercial roof service life by 10 to 20 years at typically 50% to 70% lower capital cost than full membrane replacement. Engineered silicone and urethane restoration systems tailored to Illinois climates, backed by independent third-party testing and manufacturer No Dollar Limit (NDL) warranties.
+            {/* 1 · Hero: copy left, the spec's two entry paths right, both inside the first viewport */}
+            <section className="relative isolate overflow-hidden bg-[var(--surface-dark)]">
+                <img src="/img/inspector-roof-1600.webp" alt="Roof inspector assessing a commercial low-slope roof in Illinois" width="1600" height="1067" fetchPriority="high" className="dl-kenburns absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
+                <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(90deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.88) 50%, rgba(15,23,42,0.66) 100%)" }} />
+
+                <div className="shell relative py-14 lg:py-16 xl:py-20">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                        <div className="dl-hero-in lg:col-span-7">
+                            <p className="max-w-[60ch] text-[0.72rem] font-[700] uppercase leading-[1.6] tracking-[0.16em] text-white/70 [text-wrap:balance]">
+                                Engineered Fluid-Applied Roof Restoration<span aria-hidden className="text-[var(--accent-bright)]">&nbsp;|</span> Illinois Commercial &amp; Industrial Facilities
                             </p>
-                            <div className="flex flex-wrap gap-3">
-                                <CtaButton />
-                                <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-btn dl-btn--outline">Launch Illinois Commercial Cap-Ex Calculator</Link>
+                            <h1 className="mt-5 font-display uppercase leading-[1] text-white [font-size:clamp(2.5rem,1.4rem+3.2vw,4.25rem)]">
+                                <span className="block [text-wrap:balance]">Stop Illinois <span className="whitespace-nowrap">Freeze-Thaw</span> Roof Leaks.</span>
+                                <span className="mt-1 block text-[var(--accent-bright)] [text-wrap:balance]">Avoid <span className="whitespace-nowrap">Capital-Intensive</span> <span className="whitespace-nowrap">Tear-Offs.</span></span>
+                            </h1>
+                            <p className="mt-6 inline-flex flex-wrap items-baseline gap-x-2 border-l-[3px] border-[var(--accent-bright)] pl-4 font-display uppercase leading-[1.05] text-white [font-size:clamp(1.6rem,1.1rem+1.4vw,2.35rem)]">
+                                Typically <span className="text-[var(--accent-bright)]"><span data-count="50">50</span>–<span data-count="75">75</span>% less</span> than a full replacement<a href="#offer-basis" className="text-[0.55em] text-white/70 no-underline" aria-label="See how the savings figure is calculated">*</a>
+                            </p>
+                            <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-[1.6] text-white/85 lg:text-[1.125rem]">
+                                Where the existing roof qualifies, restoration can typically add 10 to 20 years of service life without tearing off the old roof. Silicone and urethane systems for Illinois weather, specified after an infrared moisture survey and core cuts.
+                            </p>
+                            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+                                <CtaButton icon={false} />
+                                <Link href="/illinois-commercial-roof-cost-calculator/" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[var(--r-control)] border border-white/40 px-5 text-[0.9375rem] font-[700] text-white transition-colors hover:border-white sm:justify-start">
+                                    Launch Illinois Commercial Cap-Ex Calculator
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* Spec: dual commercial pathing above the fold */}
+                        <div className="dl-hero-tiles lg:col-span-5">
+                            <div className="grid gap-px overflow-hidden rounded-[var(--r-frame)] border border-white/15 bg-white/15">
+                                <a href={site.phoneHref} className="dl-tile group block bg-[rgba(15,23,42,0.86)] p-6 transition-colors hover:bg-[rgba(15,23,42,0.97)] lg:p-7">
+                                    <span className="block text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">Path A · Urgent Leak / Active Water Infiltration</span>
+                                    <span className="mt-2 block text-[1.2rem] font-[700] text-white">Leak Diagnostic &amp; Mitigation</span>
+                                    <span className="mt-1.5 block text-[0.95rem] leading-[1.55] text-white/75">Leak tracing, temporary repairs and a moisture survey.</span>
+                                    <span className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-[700] text-white"><Phone size={15} className="text-[var(--accent-bright)]" /> Call {site.phoneDisplay}</span>
+                                </a>
+                                <Link href="/commercial-roof-inspection-protocol/" className="dl-tile group block bg-[rgba(15,23,42,0.86)] p-6 transition-colors hover:bg-[rgba(15,23,42,0.97)] lg:p-7">
+                                    <span className="block text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">Path B · Planned Cap-Ex / Asset Life Extension</span>
+                                    <span className="mt-2 block text-[1.2rem] font-[700] text-white">Long-Term Asset Restoration Assessment</span>
+                                    <span className="mt-1.5 block text-[0.95rem] leading-[1.55] text-white/75">Section 179 / Treas. Reg. § 1.263(a)-3 feasibility and 10- to 20-year budget modeling.</span>
+                                    <span className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-[700] text-white">See the audit protocol <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+                                </Link>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className="dl-hero__img">
-                    <img src="/img/inspector-roof-1600.webp" alt="Roof inspector assessing a commercial low-slope roof in Illinois" width="1600" height="700" className="max-h-[620px] object-cover" fetchPriority="high" />
-                </div>
-                <div className="global-container mt-8">
-                    <div className="dl-paths">
-                        <a href={site.phoneHref} className="dl-path">
-                            <span className="dl-path__tag">Path A · Urgent Leak / Active Water Infiltration</span>
-                            <span className="dl-path__title">Rapid Commercial Diagnostic</span>
-                            <span className="dl-path__text">Moisture survey and active leak mitigation. Call technical dispatch: {site.phoneDisplay}</span>
-                        </a>
-                        <Link href="/commercial-roof-inspection-protocol/" className="dl-path">
-                            <span className="dl-path__tag">Path B · Planned Cap-Ex / Asset Life Extension</span>
-                            <span className="dl-path__title">Long-Term Asset Restoration Assessment</span>
-                            <span className="dl-path__text">Section 179 / Treas. Reg. § 1.263(a)-3 feasibility and 10- to 20-year NDL budget modeling.</span>
-                        </Link>
-                    </div>
-                    <p className="dl-hero__micro">
-                        Certified Applicator: {site.manufacturers.join(", ")} | Compliant with ASTM D6694 &amp; ASTM D6083 | UL Class A Fire Rated | Up to 20-Year NDL Coverage Available
+
+                    <p className="mt-10 border-t border-white/15 pt-5 text-[0.82rem] leading-[1.6] text-white/65">
+                        Silicone to ASTM D6694 <span aria-hidden>·</span> Acrylic to ASTM D6083 <span aria-hidden>·</span> FLIR infrared moisture surveys <span aria-hidden>·</span> Core-cut verification before any coating
                     </p>
                 </div>
             </section>
 
-            <div className="mt-14"><TrustStrip /></div>
-
-            {/* Section A: Home 3 promo block, centred headline */}
+            {/* 3 · Section A: Cap-Ex arbitrage */}
             <section className="dl-sec">
-                <div className="global-container">
-                    <SectionTitle center tagline="The Illinois Cap-Ex Arbitrage" title="Protect Facility Capital: Fluid-Applied Restoration vs. Complete Membrane Replacement">
-                        Commercial property directors, asset managers, and plant operations executives across Illinois face steep economic friction when aging low-slope roofs begin to fail. Traditional tear-off and replacement cycles trigger severe logistical, financial, and operational penalties. Fluid-applied roof restoration delivers an engineered alternative that renews structural integrity while stabilizing facility budgets.
-                    </SectionTitle>
+                <div className="shell">
+                    <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-6">
+                            <p className="dl-eyebrow">The Illinois Cap-Ex Arbitrage</p>
+                            <h2 className="dl-h2">Protect Facility Capital: Fluid-Applied Restoration vs. Complete Membrane Replacement</h2>
+                        </div>
+                        <div className="lg:col-span-6 lg:pt-8">
+                            <p className="text-[var(--t-lead)] leading-[1.6] text-[var(--text-muted)]">
+                                When an aging low-slope roof starts to fail, a full tear-off brings disruption, disposal costs and weather exposure along with the price. Where the existing roof is sound enough, a fluid-applied restoration extends the life of the membrane already in place and is usually far less disruptive.
+                            </p>
+                        </div>
+                    </div>
                     <CompareTable />
+                    <p id="offer-basis" className="dl-footnote mt-6 max-w-[90ch] scroll-mt-28">
+                        *Savings figure based on typical Illinois installed costs of $2.50–$5.50 per sq. ft. for restoration versus $8.50–$16.50+ per sq. ft. for tear-off and replacement on comparable roofs. Not every roof qualifies for restoration; eligibility, scope and price are confirmed after an on-site assessment, and your cost may differ.
+                    </p>
                 </div>
             </section>
 
-            {/* Section B: Home 3 content-1 / content-2 alternating image + labelled text */}
-            <section className="dl-sec bg-sand">
-                <div className="global-container">
+            {/* 4 · Section B: failure mechanisms vs engineering solution, as two coequal panels */}
+            <section className="dl-sec dl-sec--concrete">
+                <div className="shell">
                     <SectionTitle tagline="Engineered for Midwest Freeze-Thaw Extremes" title={FREEZE_THAW.heading}>{FREEZE_THAW.intro}</SectionTitle>
-                    <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_1.3fr] lg:gap-[60px] xl:gap-x-[94px]">
-                        <img src="/img/tpo-crew-800.webp" alt="Crew inspecting seams on a commercial single-ply roof" width="800" height="840" loading="lazy" className="h-auto w-full rounded-[20px]" />
-                        <div>
-                            <h3 className="mb-2 font-display text-[28px] font-medium leading-tight md:text-[36px]">The Failure Mechanisms</h3>
-                            <Checks items={FREEZE_THAW.failures} />
-                        </div>
-                    </div>
-                    <div className="mt-16 grid items-center gap-10 md:grid-cols-[1.3fr_minmax(0,1fr)] lg:gap-[60px] xl:gap-x-[94px]">
-                        <div className="order-2 md:order-1">
-                            <h3 className="mb-2 font-display text-[28px] font-medium leading-tight md:text-[36px]">The Fluid-Applied Engineering Solution</h3>
-                            <Checks items={FREEZE_THAW.solutions} />
-                        </div>
-                        <img src="/img/crew-spraying-800.webp" alt="Applicator spraying fluid-applied coating across a low-slope roof" width="800" height="840" loading="lazy" className="order-1 h-auto w-full rounded-[20px] md:order-2" />
-                    </div>
-                </div>
-            </section>
-
-            {/* Section C: substrate selector grid */}
-            <section className="dl-sec">
-                <div className="global-container">
-                    <SectionTitle center tagline="Substrate & Coating System Selector Grid" title="Tailored Formulations for Every Commercial Deck" />
-                    <div className="dl-grid">
-                        {SUBSTRATES.map((s) => (
-                            <Link key={s.slug} href={`/substrates/${s.slug}/`} className="dl-card border-2 border-steel">
-                                <span className="dl-card__code">{s.short}</span>
-                                <h3>{s.name}</h3>
-                                <span className="dl-card__label">Primary Problem</span>
-                                <p>{s.problem}</p>
-                                <span className="dl-card__label">Engineered Solution</span>
-                                <p>{s.solution}</p>
-                                <span className="dl-card__more">Substrate diagnostics →</span>
-                            </Link>
+                    <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+                        {[
+                            { h: "The Failure Mechanisms", items: FREEZE_THAW.failures, img: "tpo-crew", alt: "Crew inspecting seams on a commercial single-ply roof" },
+                            { h: "The Fluid-Applied Engineering Solution", items: FREEZE_THAW.solutions, img: "crew-spraying", alt: "Applicator spraying fluid-applied coating across a low-slope roof" },
+                        ].map((p) => (
+                            <article key={p.h} className="flex flex-col overflow-hidden rounded-[var(--r-frame)] border border-[var(--border)] bg-white">
+                                <div className="aspect-[16/9] overflow-hidden"><img src={`/img/${p.img}-800.webp`} alt={p.alt} width="800" height="450" loading="lazy" className="h-full w-full object-cover" /></div>
+                                <div className="flex-1 p-7 lg:p-9">
+                                    <h3 className="mb-4 text-[1.4rem] font-[700] leading-[1.25] lg:text-[1.5rem]">{p.h}</h3>
+                                    <Checks items={p.items} />
+                                </div>
+                            </article>
                         ))}
-                        <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-card bg-slate text-[#CBD5E1]">
-                            <span className="dl-card__code text-amber-light">Cap-Ex Model</span>
-                            <h3 className="text-white">Not sure what is on your roof?</h3>
-                            <p>Model restoration vs. tear-off by substrate, ponding condition, warranty term and county, then validate it with an on-site audit.</p>
-                            <span className="dl-card__more text-white">Launch the calculator →</span>
-                        </Link>
                     </div>
                 </div>
             </section>
 
-            {/* Section D: Home 3 black "solutions" panel with dark hover cards */}
-            <section className="dl-sec dl-sec--slate">
-                <div className="dl-panel__lines" aria-hidden="true">{Array.from({ length: 8 }).map((_, i) => <span key={i} />)}</div>
-                <div className="global-container">
-                    <SectionTitle center light tagline="Restoration Protocol" title="The 5-Step Commercial Restoration Protocol" />
-                    <ProtocolSteps steps={PROTOCOL} />
+            {/* 5 · Section C: substrate selector as a numbered index, then systems */}
+            <section className="dl-sec">
+                <div className="shell">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-5">
+                            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+                                <p className="dl-eyebrow">Substrate &amp; Coating System Selector Grid</p>
+                                <h2 className="dl-h2">Tailored Formulations for Every Commercial Deck</h2>
+                                <p className="mt-5 max-w-[60ch] leading-[1.6] text-[var(--text-muted)]">
+                                    The existing roof decides the system. Each substrate fails in its own way, so each restoration starts from its own diagnostic and preparation protocol.
+                                </p>
+                                <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-link mt-5">Not sure what is on your roof? Model it in the Cap-Ex calculator</Link>
+                            </div>
+                        </div>
+                        <ol className="dl-index lg:col-span-7">
+                            {SUBSTRATES.map((s, i) => (
+                                <li key={s.slug}>
+                                    <span className="dl-index__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                                    <div>
+                                        <h3><Link href={`/substrates/${s.slug}/`} className="hover:text-[var(--accent)]">{s.name}</Link></h3>
+                                        <p><strong className="text-[var(--ink)]">Primary problem:</strong> {s.problem}</p>
+                                        <p><strong className="text-[var(--ink)]">Engineered solution:</strong> {s.solution}</p>
+                                        <Link href={`/substrates/${s.slug}/`} className="dl-link">Substrate diagnostics</Link>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+
+                    <div className="mt-20">
+                        <SectionTitle tagline="Restoration Systems" title="Four fluid-applied systems, specified after the diagnostic audit" minor />
+                        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                            {SYSTEMS.map((s) => (
+                                <Link key={s.slug} href={`/systems/${s.slug}/`} className="dl-card">
+                                    <span className="dl-card__img"><img src={`/img/${s.image}-800.webp`} alt="" width="800" height="500" loading="lazy" /></span>
+                                    <span className="dl-card__body">
+                                        <span className="dl-card__code">{s.standard}</span>
+                                        <h3>{s.name}</h3>
+                                        <p>{s.card}</p>
+                                        <span className="dl-card__more">System specification →</span>
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            {/* Systems: Home 3 team-card style image cards */}
-            <section className="dl-sec">
-                <div className="global-container">
-                    <SectionTitle center tagline="Restoration Systems" title="Four fluid-applied systems, specified after the diagnostic audit" />
-                    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-                        {SYSTEMS.map((s) => (
-                            <Link key={s.slug} href={`/systems/${s.slug}/`} className="group flex flex-col rounded-[20px] bg-sand p-4 text-slate">
-                                <span className="block aspect-[4/3] overflow-hidden rounded-[14px] bg-steel">
-                                    <img src={`/img/${s.image}-800.webp`} alt="" width="800" height="600" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            {/* 6 · From the blog: the page's one dark band */}
+            <section className="dl-sec dl-sec--slate dl-sec--compact" aria-labelledby="blog-heading">
+                <div className="shell">
+                    <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+                        <div>
+                            <p className="dl-eyebrow">From the blog</p>
+                            <h2 id="blog-heading" className="dl-h2">Guides for Illinois facility managers</h2>
+                        </div>
+                        <Link href="/blog/" className="dl-btn dl-btn--outline">All articles</Link>
+                    </div>
+                    <div className="grid gap-px overflow-hidden rounded-[var(--r-frame)] border border-white/12 bg-white/12 md:grid-cols-3">
+                        {POSTS.slice(0, 3).map((p) => (
+                            <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col bg-[var(--surface-dark)] transition-colors hover:bg-[var(--surface-dark-2)]">
+                                <span className="block aspect-[16/10] overflow-hidden"><img src={`/img/${p.image}-800.webp`} alt="" width="800" height="500" loading="lazy" className="h-full w-full object-cover opacity-90" /></span>
+                                <span className="flex flex-1 flex-col p-6 lg:p-7">
+                                    <span className="text-[0.72rem] font-[700] uppercase tracking-[0.14em] text-[var(--accent-bright)]">{p.topic} · {p.readMinutes} min read</span>
+                                    <span className="mt-2 block text-[1.2rem] font-[700] leading-[1.3] text-white">{p.title}</span>
+                                    <span className="mt-2 block text-[0.95rem] leading-[1.6] text-white/70">{p.excerpt}</span>
+                                    <span className="mt-auto pt-5 text-[0.85rem] text-white/50"><time dateTime={p.date}>{formatDate(p.date)}</time></span>
                                 </span>
-                                <span className="mt-5 px-2 font-mono text-[12px] uppercase tracking-[0.06em] text-amber-dark">{s.standard}</span>
-                                <span className="mt-1 px-2 font-display text-[24px] font-bold leading-tight group-hover:text-amber-dark">{s.name}</span>
-                                <span className="mt-2 px-2 pb-2 text-[15.5px] leading-[1.55] text-ink">{s.card}</span>
                             </Link>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* Section E: featured project */}
-            <section className="dl-sec bg-sand">
-                <div className="global-container">
-                    <SectionTitle tagline="Illinois Regional Proof & Featured Project Log" title={`Case Study: ${elk.title.replace("Terminal", "Facility")}`} />
-                    <div className="dl-split">
-                        <div>
-                            <Checks items={elk.narrative} />
-                            <div className="mt-8"><Link href="/case-studies/" className="dl-btn dl-btn--outline">All Illinois project records</Link></div>
+            {/* 7 · Section D: what the audit looks at + the 5-step protocol spine */}
+            <section className="dl-sec">
+                <div className="shell">
+                    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-5">
+                            <p className="dl-eyebrow">What the audit evaluates</p>
+                            <h2 className="dl-h2 dl-h2--minor">Diagnostics before specification</h2>
+                            <div className="mt-7 aspect-[16/10] overflow-hidden rounded-[var(--r-frame)]">
+                                <img src="/img/crew-detailing-800.webp" alt="Crew detailing seams and penetrations on a commercial roof" width="800" height="500" loading="lazy" className="h-full w-full object-cover" />
+                            </div>
+                            <ul className="dl-checks mt-7">
+                                {AUDIT_CRITERIA.map((c) => <li key={c}><span>{c}</span></li>)}
+                            </ul>
+                            <Link href="/commercial-roof-inspection-protocol/" className="dl-link mt-5">Read the full inspection protocol</Link>
                         </div>
-                        <CaseRecord cs={elk} />
+                        <div className="lg:col-span-7">
+                            <p className="dl-eyebrow">Restoration Protocol</p>
+                            <h2 className="dl-h2 dl-h2--minor mb-8">The 5-Step Commercial Restoration Protocol</h2>
+                            <ProtocolSteps steps={PROTOCOL} />
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Section F: FAQ (Azzle accordion) */}
-            <section className="dl-sec">
-                <div className="global-container">
-                    <SectionTitle center tagline="Direct Answers" title="Illinois Commercial Roof Coating Questions" />
-                    <div className="mx-auto max-w-[1000px]"><Faq items={HOME_FAQS} /></div>
+            {/* 8 · Section F: buyer questions */}
+            <section className="dl-sec dl-sec--concrete">
+                <div className="shell">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-4">
+                            <p className="dl-eyebrow">Direct Answers</p>
+                            <h2 className="dl-h2 dl-h2--minor">Illinois Commercial Roof Coating Questions</h2>
+                        </div>
+                        <div className="lg:col-span-8"><Faq items={HOME_FAQS} /></div>
+                    </div>
                 </div>
             </section>
 
-            {/* Locations + intake */}
-            <section className="dl-sec bg-sand">
-                <div className="global-container">
+            {/* 9 · Coverage + intake */}
+            <section className="dl-sec">
+                <div className="shell">
                     <div className="dl-split">
                         <div>
                             <p className="dl-eyebrow">Statewide Illinois Coverage</p>
-                            <h2 className="mb-8 font-display text-[30px] font-medium leading-[1.1] md:text-[40px]">Greater Chicagoland, the I-80/I-55 corridors, Rockford, Peoria and Central Illinois</h2>
-                            <ul className="dl-checks">
-                                {LOCATIONS.map((l) => (
-                                    <li key={l.slug}><strong><Link href={`/locations/${l.slug}/`} className="text-inherit hover:underline">{l.name}</Link>:</strong> {l.substrates}</li>
+                            <h2 className="dl-h2 dl-h2--minor">Greater Chicagoland, the I-80/I-55 corridors, Rockford, Peoria and Central Illinois</h2>
+                            <ol className="dl-index mt-8">
+                                {LOCATIONS.map((l, i) => (
+                                    <li key={l.slug}>
+                                        <span className="dl-index__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                                        <div>
+                                            <h3><Link href={`/locations/${l.slug}/`} className="hover:text-[var(--accent)]">{l.name}</Link></h3>
+                                            <p>{l.substrates}</p>
+                                        </div>
+                                    </li>
                                 ))}
-                            </ul>
+                            </ol>
                         </div>
-                        <div className="lg:sticky lg:top-28"><IntakeForm heading="Schedule Comprehensive On-Site Roof Audit" /></div>
+                        <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+                            <IntakeForm heading="Schedule Comprehensive On-Site Roof Audit" />
+                        </div>
                     </div>
                 </div>
             </section>
+
+            {/* 10 · Final CTA */}
+            <CtaBand />
         </>
     )
 }

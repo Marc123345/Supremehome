@@ -2,7 +2,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { site } from "@/lib/site"
 import { meta, graph, breadcrumbSchema, serviceSchema, abs } from "@/lib/seo"
-import { LOCATIONS, SUBSTRATES, CASE_STUDIES, PROTOCOL, bySlug } from "@/lib/content"
+import { LOCATIONS, SUBSTRATES, PROTOCOL, bySlug } from "@/lib/content"
+import { POSTS } from "@/lib/blog"
 import PageHero from "@/components/dl/PageHero"
 import SectionTitle from "@/components/dl/SectionTitle"
 import { LinkCards, ProtocolSteps } from "@/components/dl/Blocks"
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }) {
     const l = bySlug(LOCATIONS, (await params).slug)
     return meta({
         title: `Commercial Roof Coating ${l.place}, IL | Fluid-Applied Restoration`,
-        description: `Commercial roof coating and fluid-applied restoration in ${l.place}, Illinois for ${l.substrates} roofs. Infrared audits, silicone and urethane systems, 10- to 20-year NDL options.`,
+        description: `Commercial roof coating and fluid-applied restoration in ${l.place}, Illinois for ${l.substrates} roofs. Infrared audits, silicone and urethane systems, restoration vs. tear-off budgets.`,
         path: `/locations/${l.slug}/`,
         image: `/img/${l.image}-1600.webp`,
     })
@@ -28,13 +29,13 @@ export default async function LocationPage({ params }) {
     if (!l) notFound()
     const path = `/locations/${l.slug}/`
     const crumbs = [{ name: "Locations", path: "/locations/" }, { name: l.name, path }]
-    const cs = l.caseStudy && bySlug(CASE_STUDIES, l.caseStudy)
+    const guides = POSTS.filter((p) => p.related.some((r) => l.substrateLinks.some((sl) => r.includes(sl)))).concat(POSTS).filter((p, i, a) => a.indexOf(p) === i).slice(0, 3)
     const svc = { ...serviceSchema({ name: `Commercial Roof Coating in ${l.place}, Illinois`, description: l.profile, path }), areaServed: { "@type": "City", name: `${l.place}, IL` } }
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema(crumbs), svc)} />
             <PageHero crumbs={crumbs} eyebrow={`${l.county} · Illinois`} h1={`Commercial Roof Coating & Fluid-Applied Restoration in ${l.place}, Illinois`}
-                sub={`Extend the service life of your ${l.primarySubstrate} roof by up to 20 years without operational interruptions, crane staging, or structural tear-off expenses.`} image={l.image} />
+                sub={`Where your ${l.primarySubstrate} roof qualifies, restoration can extend its service life without a full tear-off, typically while the building stays in use.`} image={l.image} />
 
             <section className="dl-sec">
                 <div className="global-container">
@@ -49,7 +50,7 @@ export default async function LocationPage({ params }) {
                                 <dt>Core Industrial Substrates</dt><dd>{l.substrates}</dd>
                                 <dt>Site Friction Triggers</dt><dd>{l.friction}</dd>
                                 <dt>Regulatory &amp; Environmental Anchors</dt><dd>{l.anchors}</dd>
-                                <dt>Dispatch</dt><dd><a href={site.phoneHref}>{site.phoneDisplay}</a></dd>
+                                <dt>Phone</dt><dd><a href={site.phoneHref}>{site.phoneDisplay}</a></dd>
                             </dl>
                         </div>
                     </div>
@@ -60,9 +61,9 @@ export default async function LocationPage({ params }) {
                 <div className="global-container">
                     <SectionTitle light tagline="Regional Climate & Code Compliance" title={`Climate and code realities in ${l.place}`}>{l.climate}</SectionTitle>
                     <ul className="dl-checks">
-                        <li><strong>Energy Code:</strong> Energy cost reduction via cool-roof reflectivity compliant with the Illinois Energy Conservation Code (IECC) and the City of Chicago Cool Roof Ordinance.</li>
-                        <li><strong>Landfill Diversion:</strong> Diverting hundreds of tons of hazardous construction materials away from Cook, DuPage, or Will County landfills.</li>
-                        <li><strong>Weather Protection:</strong> Protection against extreme localized weather—from heavy snow accumulation along the Rock River Valley in Rockford to thermal expansion shifts across metal plants throughout Peoria.</li>
+                        <li><strong>Energy:</strong> Reflective coatings can reduce rooftop heat gain. Energy code and cool roof requirements depend on the building and product and are confirmed for each project.</li>
+                        <li><strong>Waste:</strong> Leaving the existing roof in place keeps most roofing material out of county landfills.</li>
+                        <li><strong>Weather:</strong> Illinois snow loads and freeze-thaw cycles stress seams, flashings and fasteners, so these get reinforced before the field is coated.</li>
                     </ul>
                 </div>
             </section>
@@ -89,15 +90,12 @@ export default async function LocationPage({ params }) {
                 </div>
             </section>
 
-            {cs && (
-                <section className="dl-sec">
-                    <div className="global-container">
-                        <SectionTitle tagline="Project record" title={cs.title} />
-                        <p className="dl-lead">{cs.narrative[0][1]}</p>
-                        <Link href={`/case-studies/${cs.slug}/`} className="dl-btn dl-btn--outline">Read the project record</Link>
-                    </div>
-                </section>
-            )}
+            <section className="dl-sec">
+                <div className="global-container">
+                    <SectionTitle tagline="From the blog" title={`Guides for ${l.place} facility managers`} />
+                    <LinkCards items={guides.map((g) => ({ href: `/blog/${g.slug}/`, code: g.topic, title: g.title, text: g.excerpt, image: g.image, more: "Read the guide" }))} />
+                </div>
+            </section>
 
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">

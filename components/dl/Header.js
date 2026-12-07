@@ -1,90 +1,135 @@
 'use client'
-import Link from "next/link"
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, ChevronDown, Phone } from "lucide-react"
-import { NAV } from "./nav"
-import Logo from "./Logo"
+import { Menu, Phone, X, Mail, MapPin } from "lucide-react"
 import { site } from "@/lib/site"
-import { useIntake } from "./IntakeContext"
+import { NAV, RESOURCES } from "./nav"
+import Logo from "./Logo"
+import CtaButton from "./CtaButton"
 
-// Azzle Header_03: logo left, menu centre, outline + solid pill buttons right, off-canvas menu on mobile.
+// Supremehome header: solid white bar, 3px accent leading edge, plain nav with a short
+// underline on the active route, compact phone, one filled primary action.
 export default function Header() {
     const [open, setOpen] = useState(false)
-    const [sub, setSub] = useState(null)
-    const { openIntake } = useIntake()
-    const pathname = usePathname()
-    const close = () => { setOpen(false); setSub(null) }
-    useEffect(close, [pathname])
-    useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = "" } }, [open])
+    const [scrolled, setScrolled] = useState(false)
+    const pathname = usePathname() || "/"
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8)
+        onScroll()
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+
+    useEffect(() => setOpen(false), [pathname])
+
+    const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href))
 
     return (
-        <header className="dl-header">
-            <div className="global-container">
-                <div className="flex items-center justify-between gap-x-6">
-                    <Logo />
-                    <nav aria-label="Main" className="hidden xl:block">
-                        <ul className="dl-nav m-0 flex list-none items-center gap-x-7 p-0">
-                            {NAV.map((item) => (
-                                <li key={item.label}>
-                                    <Link href={item.href} className="inline-flex items-center gap-1">
-                                        {item.label}{item.children && <ChevronDown size={15} aria-hidden="true" />}
-                                    </Link>
-                                    {item.children && (
-                                        <div className="dl-drop">
-                                            {item.children.map((c) => <Link key={c.href} href={c.href}>{c.label}</Link>)}
-                                        </div>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
+        <>
+            <header
+                className="sticky top-0 z-[100] h-[68px] border-b border-[var(--border)] bg-white transition-shadow duration-200 lg:h-[78px]"
+                style={scrolled ? { boxShadow: "var(--shadow-header)" } : undefined}
+            >
+                <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[var(--accent)]" />
+                <div className="shell flex h-full items-center gap-6">
+                    <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
+                        <Logo />
+                    </Link>
+
+                    <nav aria-label="Primary" className="ms-auto hidden shrink-0 items-center gap-6 xl:flex 2xl:gap-8">
+                        {NAV.map((item) => {
+                            const active = isActive(item.href)
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    className={`relative shrink-0 whitespace-nowrap py-1 [font-size:var(--t-control)] font-[650] transition-colors ${active ? "text-[var(--accent)]" : "text-[var(--ink)] hover:text-[var(--accent)]"}`}
+                                >
+                                    {item.label}
+                                    {active && <span aria-hidden className="absolute -bottom-0.5 left-0 h-[2px] w-6 bg-[var(--accent)]" />}
+                                </Link>
+                            )
+                        })}
                     </nav>
-                    <div className="flex items-center gap-3 py-4 xl:py-0">
-                        <a href={site.phoneHref} className="dl-btn dl-btn--outline hidden whitespace-nowrap lg:inline-flex">{site.phoneDisplay}</a>
-                        <button type="button" className="dl-btn dl-btn--dark hidden whitespace-nowrap lg:inline-flex" onClick={openIntake}>Request Site Audit</button>
-                        <button type="button" className="grid h-11 w-11 place-items-center rounded-full border-2 border-slate text-slate xl:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
-                            <Menu size={20} aria-hidden="true" />
+
+                    <div className="ms-auto hidden shrink-0 items-center gap-4 lg:flex xl:ms-0">
+                        <a href={site.phoneHref} className="flex items-center gap-2 [font-size:var(--t-control)] font-[650] text-[var(--ink)] hover:text-[var(--accent)]" aria-label={`Call ${site.phoneDisplay}`}>
+                            <Phone size={16} className="shrink-0 text-[var(--accent)]" />
+                            <span className="hidden 2xl:inline">{site.phoneDisplay}</span>
+                        </a>
+                        <span className="h-6 w-px bg-[var(--border)]" aria-hidden />
+                        <CtaButton className="inline-flex h-11 items-center rounded-[var(--r-control)] bg-[var(--accent)] px-4 text-[0.875rem] font-[700] text-white transition-colors hover:bg-[var(--accent-hover)]" icon={false}>
+                            Request Site Audit
+                        </CtaButton>
+                    </div>
+
+                    <div className="ms-auto flex items-center gap-1 lg:ms-0 xl:hidden">
+                        <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="grid size-11 place-items-center lg:hidden">
+                            <Phone size={20} className="text-[var(--accent)]" />
+                        </a>
+                        <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="grid size-11 place-items-center text-[var(--ink)]">
+                            <Menu size={22} />
                         </button>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            {open && (
-                <div className="fixed inset-0 z-[200] xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-                    <div className="absolute inset-0 bg-slate/60" onClick={close}></div>
-                    <div className="absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col overflow-y-auto bg-concrete p-6">
-                        <div className="mb-6 flex items-center justify-between">
-                            <Logo />
-                            <button type="button" className="grid h-11 w-11 place-items-center rounded-full border-2 border-slate text-slate" aria-label="Close menu" onClick={close}><X size={20} aria-hidden="true" /></button>
-                        </div>
-                        <ul className="m-0 list-none p-0">
-                            {NAV.map((item) => (
-                                <li key={item.label} className="border-b border-steel">
-                                    {item.children ? (
-                                        <>
-                                            <button type="button" className="flex w-full items-center justify-between py-4 text-left font-display text-[20px] font-bold text-slate" aria-expanded={sub === item.label} onClick={() => setSub(sub === item.label ? null : item.label)}>
-                                                {item.label}<ChevronDown size={20} className={`transition-transform ${sub === item.label ? "rotate-180" : ""}`} aria-hidden="true" />
-                                            </button>
-                                            {sub === item.label && (
-                                                <div className="flex flex-col pb-4">
-                                                    <Link href={item.href} className="py-2 text-[16px] font-semibold text-amber-dark">All {item.label.toLowerCase()}</Link>
-                                                    {item.children.map((c) => <Link key={c.href} href={c.href} className="py-2 text-[16px] text-slate">{c.label}</Link>)}
-                                                </div>
-                                            )}
-                                        </>
-                                    ) : (
-                                        <Link href={item.href} className="block py-4 font-display text-[20px] font-bold text-slate">{item.label}</Link>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="mt-8 flex flex-col gap-3">
-                            <a href={site.phoneHref} className="dl-btn dl-btn--outline w-full"><Phone size={17} aria-hidden="true" /> Call {site.phoneDisplay}</a>
-                            <button type="button" className="dl-btn dl-btn--amber w-full" onClick={() => { close(); openIntake() }}>Request Site Audit</button>
-                        </div>
+            {open && <MobileMenu onClose={() => setOpen(false)} />}
+        </>
+    )
+}
+
+function MobileMenu({ onClose }) {
+    useEffect(() => {
+        const prev = document.body.style.overflow
+        document.body.style.overflow = "hidden"
+        const onKey = (e) => e.key === "Escape" && onClose()
+        window.addEventListener("keydown", onKey)
+        return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey) }
+    }, [onClose])
+
+    const row = "flex min-h-[52px] items-center border-b border-[var(--border)] text-[1.0625rem] font-[650] text-[var(--ink)] hover:text-[var(--accent)]"
+
+    return (
+        <div className="fixed inset-0 z-[120] xl:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+            <button className="absolute inset-0 w-full bg-black/70" onClick={onClose} aria-label="Close menu" tabIndex={-1} />
+            <div className="absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col overflow-y-auto bg-white">
+                <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-[var(--border)] px-6">
+                    <Link href="/" onClick={onClose} aria-label={`${site.name} home`}><Logo /></Link>
+                    <button type="button" onClick={onClose} aria-label="Close menu" className="grid size-11 place-items-center rounded-[var(--r-control)] border border-[var(--border)] hover:bg-[var(--ink)] hover:text-white">
+                        <X size={19} />
+                    </button>
+                </div>
+
+                <nav aria-label="Mobile" className="flex-1 px-6 py-4">
+                    <ul>
+                        {NAV.map((item) => (
+                            <li key={item.href}><Link href={item.href} onClick={onClose} className={row}>{item.label}</Link></li>
+                        ))}
+                    </ul>
+                    <p className="mb-1 mt-8 [font-size:var(--t-label)] font-[700] uppercase tracking-[0.16em] text-[var(--text-muted)]">Resources</p>
+                    <ul>
+                        {RESOURCES.filter((r) => !NAV.some((n) => n.href === r.href)).map((item) => (
+                            <li key={item.href}><Link href={item.href} onClick={onClose} className={row}>{item.label}</Link></li>
+                        ))}
+                        <li><Link href="/contact/" onClick={onClose} className={row}>Contact</Link></li>
+                    </ul>
+                </nav>
+
+                <div className="shrink-0 space-y-3 px-6 pb-8 pt-2">
+                    <CtaButton className="dl-btn dl-btn--amber w-full" icon={false}>Request Commercial Site Audit</CtaButton>
+                    <a href={site.phoneHref} className="dl-btn dl-btn--outline w-full">
+                        <Phone size={16} className="text-[var(--accent)]" /> Call {site.phoneDisplay}
+                    </a>
+                    <div className="space-y-2.5 pt-4 text-[0.95rem]">
+                        <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-[var(--accent)]"><Mail size={14} className="shrink-0" />{site.email}</a>
+                        <p className="flex items-start gap-2.5"><MapPin size={14} className="mt-1 shrink-0" />{site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}</p>
                     </div>
                 </div>
-            )}
-        </header>
+            </div>
+        </div>
     )
 }

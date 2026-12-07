@@ -10,7 +10,7 @@ import JsonLd from "@/components/dl/JsonLd"
 const path = "/illinois-commercial-roof-cost-calculator/"
 export const metadata = meta({
     title: "Illinois Commercial Roof Cost Calculator | Restoration vs. Tear-Off",
-    description: "Model commercial roof restoration vs. tear-off cost in Illinois by square footage, substrate, ponding, NDL warranty term and county. Includes capital avoidance and landfill diversion.",
+    description: "Model commercial roof restoration vs. tear-off cost in Illinois by square footage, substrate, ponding, coating specification and county. Includes capital avoidance and landfill diversion.",
     path,
 })
 
@@ -18,7 +18,7 @@ export default function CalculatorPage() {
     const app = {
         "@type": "WebApplication",
         "@id": abs(path + "#calculator"),
-        name: "Illinois Commercial Roof Cost & Tax Estimator",
+        name: "Illinois Commercial Roof Cost Estimator",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Any",
         url: abs(path),
@@ -27,20 +27,20 @@ export default function CalculatorPage() {
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Cost Calculator", path }]), app)} />
-            <PageHero crumbs={[{ name: "Cost Calculator", path }]} eyebrow="Interactive Illinois Commercial Roof Cost & Tax Estimator" h1="Illinois Commercial Roof Restoration vs. Tear-Off Calculator"
-                sub="Estimate restoration investment, tear-off cost, capital avoidance and landfill diversion for your facility in under a minute." image="analytics" cta={false} />
+            <PageHero crumbs={[{ name: "Cost Calculator", path }]} eyebrow="Interactive Illinois Commercial Roof Cost Estimator" h1="Illinois Commercial Roof Restoration vs. Tear-Off Calculator"
+                sub="Rough planning estimates for restoration and tear-off cost, based on typical Illinois ranges. Not a quote." image="chicago-skyline" cta={false} />
             <section className="dl-sec">
                 <div className="global-container">
                     <Calculator />
-                    <p className="dl-footnote">Example: a 25,000 sq. ft. EPDM roof under a 15-Year NDL specification typically models at $85,000 – $105,000 for restoration against $235,000 – $290,000 for tear-off and new single-ply, with about 35 tons of C&amp;D waste diverted. Values provided are for preliminary structural modeling purposes.</p>
+                    <p className="dl-footnote">Illustration: a 25,000 sq. ft. EPDM roof under a 15-year coating specification models at roughly $85,000 – $105,000 for restoration against $235,000 – $290,000 for tear-off and new single-ply, with about 35 tons of C&amp;D waste diverted. Values provided are for preliminary structural modeling purposes.</p>
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
                     <SectionTitle tagline="Section 179 & Expensing Guidance" title="Commercial Tax Accounting Breakdown" />
                     <Checks items={[
-                        ["Year 1 Tax Treatment", "Fluid-applied roof restorations are commonly classified as building repairs and maintenance under Treas. Reg. § 1.263(a)-3, frequently allowing facility owners to expense 100% of the project cost in the year completed."],
-                        ["Comparison to 39-Year Depreciation", "Full tear-off replacements represent capital asset additions, commonly requiring a 39-year MACRS straight-line depreciation schedule, tying up capital deductions for decades."],
+                        ["Possible Repair Treatment", "A fluid-applied restoration that maintains an existing roof may be treated as a repair under Treas. Reg. § 1.263(a)-3, which can allow the cost to be deducted in the year incurred."],
+                        ["Replacement Treatment", "A full tear-off and replacement is generally a capital improvement, commonly depreciated over 39 years under MACRS, although Section 179 may allow faster expensing within its limits."],
                         ["Statutory Disclaimer", "Values provided are for preliminary structural modeling purposes. Tax laws vary by corporate entity, previous building basis, and qualified Section 179 thresholds. Facility executives must verify capital treatment with their CPA or tax counsel."],
                     ]} />
                     <p className="dl-footnote">{CPA_DISCLAIMER}</p>

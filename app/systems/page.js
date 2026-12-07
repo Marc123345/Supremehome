@@ -10,7 +10,7 @@ import JsonLd from "@/components/dl/JsonLd"
 const path = "/systems/"
 export const metadata = meta({
     title: "Commercial Roof Coating Systems Illinois | Silicone, Acrylic, Urethane, SPF",
-    description: "Compare fluid-applied commercial roof systems for Illinois facilities: ASTM D6694 silicone, ASTM D6083 acrylic, ASTM C957 polyurethane and spray foam, with 10- to 20-year NDL options.",
+    description: "Compare fluid-applied commercial roof systems for Illinois facilities: ASTM D6694 silicone, ASTM D6083 acrylic, ASTM C957 polyurethane and spray foam, specified after a moisture survey.",
     path,
 })
 
@@ -19,7 +19,7 @@ export default function Systems() {
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Systems", path }]))} />
             <PageHero crumbs={[{ name: "Systems", path }]} eyebrow="Fluid-Applied Restoration Systems" h1="Commercial Roof Coating Systems for Illinois Facilities"
-                sub="Every system is specified after an infrared moisture survey and core cuts, matched to the substrate, ponding condition and warranty term the facility needs." image="spray-silicone" />
+                sub="Every system is specified after an infrared moisture survey and core cuts, matched to the substrate, ponding condition and service life the facility needs." image="spray-silicone" />
             <section className="dl-sec">
                 <div className="global-container">
                     <SectionTitle tagline="Choose by chemistry" title="Silicone, acrylic, polyurethane and spray foam" />

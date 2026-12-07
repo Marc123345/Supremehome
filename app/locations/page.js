@@ -29,7 +29,7 @@ export default function Locations() {
                             <tbody>
                                 {LOCATIONS.map((l) => (
                                     <tr key={l.slug}>
-                                        <th scope="row"><Link href={`/locations/${l.slug}/`} style={{ color: "var(--dl-slate)" }}>{l.name} →</Link></th>
+                                        <th scope="row"><Link href={`/locations/${l.slug}/`} style={{ color: "var(--ink)" }}>{l.name} →</Link></th>
                                         <td>{l.substrates}</td><td>{l.friction}</td><td>{l.anchors}</td>
                                     </tr>
                                 ))}

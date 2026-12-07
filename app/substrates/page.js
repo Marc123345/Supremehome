@@ -29,7 +29,7 @@ export default function Substrates() {
                             <tbody>
                                 {SUBSTRATES.map((s) => (
                                     <tr key={s.slug}>
-                                        <th scope="row"><Link href={`/substrates/${s.slug}/`} style={{ color: "var(--dl-slate)" }}>{s.name} →</Link></th>
+                                        <th scope="row"><Link href={`/substrates/${s.slug}/`} style={{ color: "var(--ink)" }}>{s.name} →</Link></th>
                                         <td>{s.problem}</td>
                                         <td className="is-good">{s.solution}</td>
                                     </tr>

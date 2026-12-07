@@ -41,13 +41,13 @@ export default async function SystemPage({ params }) {
                             ))}
                         </div>
                         <aside className="lg:sticky lg:top-28 lg:self-start">
-                            <img src={`/img/${s.image}-800.webp`} alt={`${s.name} being applied to a commercial roof`} width="800" height="533" loading="lazy" className="mb-5 block h-auto w-full rounded-[20px]" />
+                            <img src={`/img/${s.image}-800.webp`} alt={`${s.name} being applied to a commercial roof`} width="800" height="533" loading="lazy" className="mb-5 block h-auto w-full rounded-[var(--r-frame)]" />
                             <div className="dl-record">
                                 <div className="dl-record__head">Compatible substrates</div>
                                 <ul className="list-unstyled" style={{ margin: 0 }}>
                                     {s.substrates.map((slug) => {
                                         const sub = bySlug(SUBSTRATES, slug)
-                                        return <li key={slug} style={{ borderBottom: "1px solid var(--dl-steel)" }}><Link href={`/substrates/${slug}/`} style={{ display: "block", padding: "12px 20px", color: "var(--dl-slate)", fontWeight: 600 }}>{sub.name} →</Link></li>
+                                        return <li key={slug} style={{ borderBottom: "1px solid var(--border)" }}><Link href={`/substrates/${slug}/`} style={{ display: "block", padding: "12px 20px", color: "var(--ink)", fontWeight: 600 }}>{sub.name} →</Link></li>
                                     })}
                                 </ul>
                             </div>
@@ -68,7 +68,7 @@ export default async function SystemPage({ params }) {
             {s.warranty && (
                 <section className="dl-sec">
                     <div className="global-container">
-                        <SectionTitle tagline="Warranty Architecture" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
+                        <SectionTitle tagline="Thickness Specification" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
                         <Checks items={s.warranty.tiers} />
                     </div>
                 </section>

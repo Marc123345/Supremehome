@@ -59,7 +59,7 @@ export default function IntakeForm({ titleId = "intake-form-title", autoFocus = 
         return (
             <div className="dl-form" role="status">
                 <h2 id={titleId}>Audit request received</h2>
-                <p>Thank you, {v.name.split(" ")[0]}. Our commercial team will contact you within one business day to schedule the on-site audit. For an active leak, call technical dispatch now.</p>
+                <p>Thank you, {v.name.split(" ")[0]}. Our commercial team will be in touch to discuss the next step. For an active leak, call us now.</p>
                 <a className="dl-btn dl-btn--amber" href={site.phoneHref}>Call {site.phoneDisplay}</a>
             </div>
         )
@@ -138,7 +138,8 @@ export default function IntakeForm({ titleId = "intake-form-title", autoFocus = 
                     )}
                 </>
             )}
-            <p className="dl-form__note">Prefer to talk now? Call technical dispatch at <a href={site.phoneHref}>{site.phoneDisplay}</a>.</p>
+            <p className="dl-form__note">By submitting, you agree that Drylanders may contact you by phone or email about this request. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>.</p>
+            <p className="dl-form__note">Prefer to talk now? Call <a href={site.phoneHref}>{site.phoneDisplay}</a>.</p>
         </form>
     )
 }

@@ -1,59 +1,61 @@
 import Link from "next/link"
 
-export function ProtocolSteps({ steps, light = false }) {
+// Process spine (Supremehome "From assessment to closeout").
+export function ProtocolSteps({ steps }) {
     return (
-        <ol className={`dl-steps list-unstyled ${light ? "dl-steps--light" : ""}`} style={{ margin: 0 }}>
-            {steps.map((s) => (
-                <li key={s.phase} className="dl-step">
-                    <span className="dl-step__phase">{s.phase} · {s.name}</span>
-                    <h3>{s.title}</h3>
-                    <ul className="dl-step__tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <p>{s.text}</p>
+        <ol className="dl-spine">
+            {steps.map((s, i) => (
+                <li key={s.phase}>
+                    <span className="dl-spine__n" aria-hidden="true">{i + 1}</span>
+                    <div className="pt-0.5">
+                        <span className="dl-spine__phase">{s.phase} · {s.name}</span>
+                        <h3>{s.title}</h3>
+                        <p>{s.text}</p>
+                        <ul className="dl-tags">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                    </div>
                 </li>
             ))}
         </ol>
     )
 }
 
-// LLM-ready project record (SPEC Section 7 syntax), rendered as a definition list.
-export function CaseRecord({ cs, id = "Project Record" }) {
+// Numbered index (Supremehome CapabilityIndex). items: [title, text]
+export function Checks({ items }) {
     return (
-        <div>
-            <p className="dl-flag" role="note">
-                Illustrative example project. This record shows the documentation standard for every Drylanders project file; it will be replaced with a completed Drylanders job before launch.
-            </p>
-            <div className="dl-record">
-                <div className="dl-record__head">[{id}]: {cs.title}</div>
-                <dl>
-                    {Object.entries(cs.record).map(([k, v]) => (
-                        <div key={k} style={{ display: "contents" }}>
-                            <dt>{k}</dt>
-                            <dd>{v}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </div>
-        </div>
+        <ol className="dl-index">
+            {items.map(([t, d], i) => (
+                <li key={t}>
+                    <span className="dl-index__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                        <h3>{t}</h3>
+                        <p>{d}</p>
+                    </div>
+                </li>
+            ))}
+        </ol>
     )
 }
 
-export function Checks({ items }) {
-    return <ul className="dl-checks">{items.map(([t, d]) => <li key={t}><strong>{t}:</strong> {d}</li>)}</ul>
+// Plain dash list (Supremehome assessment criteria). items: ReactNode[]
+export function Dashes({ items }) {
+    return <ul className="dl-checks">{items.map((it, i) => <li key={i}><span>{it}</span></li>)}</ul>
 }
 
+// Bordered panels (Supremehome SolutionPair). items: [{ href, code, title, text, image, more }]
 export function LinkCards({ items }) {
-    // items: [{ href, code, title, text, image }]
     return (
         <div className="dl-grid">
             {items.map((it) => (
                 <Link key={it.href} href={it.href} className="dl-card">
                     {it.image && (
-                        <span className="dl-card__img"><img src={`/img/${it.image}-800.webp`} alt="" loading="lazy" width="800" height="450" /></span>
+                        <span className="dl-card__img"><img src={`/img/${it.image}-800.webp`} alt="" loading="lazy" width="800" height="500" /></span>
                     )}
-                    {it.code && <span className="dl-card__code">{it.code}</span>}
-                    <h3>{it.title}</h3>
-                    {it.text && <p>{it.text}</p>}
-                    <span className="dl-card__more">{it.more || "Read more"} →</span>
+                    <span className="dl-card__body">
+                        {it.code && <span className="dl-card__code">{it.code}</span>}
+                        <h3>{it.title}</h3>
+                        {it.text && <p>{it.text}</p>}
+                        <span className="dl-card__more">{it.more || "Read more"} →</span>
+                    </span>
                 </Link>
             ))}
         </div>

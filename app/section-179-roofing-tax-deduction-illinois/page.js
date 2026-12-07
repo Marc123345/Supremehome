@@ -55,7 +55,7 @@ export default function Section179() {
                     <Faq items={FAQS} />
                 </div>
             </section>
-            <CtaBand title="Get the documentation your CPA needs." text="Every Drylanders audit includes a written scope, moisture map and itemized budget model for tax classification." />
+            <CtaBand title="Get the documentation your CPA needs." text="A written scope, moisture map and itemized budget give your CPA the facts needed to classify the project." />
         </>
     )
 }

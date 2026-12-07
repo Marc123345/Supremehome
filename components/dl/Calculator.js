@@ -51,7 +51,7 @@ export default function Calculator() {
                 </div>
                 <Choices legend="Existing Substrate Type" name="substrate" options={SUBSTRATE_OPTIONS} value={substrate} onChange={setSubstrate} />
                 <Choices legend="Ponding Water / Condition Assessment" name="ponding" options={PONDING_OPTIONS} value={ponding} onChange={setPonding} />
-                <Choices legend="Target Manufacturer Warranty Duration" name="warranty" options={WARRANTY_OPTIONS} value={warranty} onChange={setWarranty} />
+                <Choices legend="Target Service Life Specification" name="warranty" options={WARRANTY_OPTIONS} value={warranty} onChange={setWarranty} />
                 <div className="dl-field" style={{ marginBottom: 0 }}>
                     <label className="dl-legend" htmlFor="region">Regional Facility Location</label>
                     <select id="region" className="dl-select" value={region} onChange={(e) => setRegion(e.target.value)}>
@@ -66,15 +66,15 @@ export default function Calculator() {
                 <div className="dl-out__label">Projected Tear-Off &amp; Replacement Cost</div>
                 <div className="dl-out__val">{usd(r.tearOffRange[0])} – {usd(r.tearOffRange[1])}</div>
                 <div className="dl-out__row">
-                    <div className="dl-out__label">Capital Avoidance</div>
-                    <div className="dl-out__val">{r.capitalAvoidancePercent}% <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>estimated direct cost avoidance</span></div>
+                    <div className="dl-out__label">Estimated Cost Difference</div>
+                    <div className="dl-out__val">{r.capitalAvoidancePercent}% <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>lower than the tear-off estimate</span></div>
                 </div>
                 <div className="dl-out__row">
-                    <div className="dl-out__label">Environmental Landfill Diversion</div>
+                    <div className="dl-out__label">Estimated Waste Kept Out of Landfill</div>
                     <div className="dl-out__val">{r.tonsDiverted.toLocaleString("en-US")} tons <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>of solid C&amp;D waste</span></div>
                 </div>
                 <p style={{ fontSize: 13, lineHeight: 1.65, color: "#94A3B8", margin: "0 0 20px" }}>
-                    Values are for preliminary structural modeling purposes. Final pricing depends on the infrared moisture survey, core cuts, detailing and manufacturer requirements.
+                    Rough planning estimates based on typical Illinois ranges, not a quote, offer or guarantee of cost or savings. Actual pricing depends on the on-site survey, core cuts, detailing and the final specification. Tax treatment is for your CPA to confirm.
                 </p>
                 <CtaButton className="dl-btn dl-btn--amber">Validate With an On-Site Audit</CtaButton>
             </div>
