@@ -43,7 +43,7 @@ export default function LegalPage({ title, path, intro, sections }) {
                         {intro && <p className="mb-4 max-w-[70ch] text-[1.0625rem] leading-[1.7]">{intro}</p>}
                         {sections.map((s) => (
                             <div key={s.h}>
-                                <h2 className="mb-3 mt-10 font-display text-[1.75rem] uppercase leading-[1.06]">{s.h}</h2>
+                                <h2 className="mb-3 mt-10 font-display text-[1.75rem] leading-[1.06]">{s.h}</h2>
                                 {(Array.isArray(s.p) ? s.p : [s.p]).map((para, i) => (
                                     <p key={i} className="mb-4 max-w-[70ch] leading-[1.7]">{para}</p>
                                 ))}

@@ -1,5 +1,5 @@
 import "@/styles/globals.css"
-import { bebas, manrope, jetbrainsMono } from "@/lib/font"
+import { inter } from "@/lib/font"
 import { site } from "@/lib/site"
 import Header from "@/components/dl/Header"
 import Footer from "@/components/dl/Footer"
@@ -15,11 +15,11 @@ export const metadata = {
     formatDetection: { telephone: false },
 }
 
-export const viewport = { themeColor: "#0F172A", width: "device-width", initialScale: 1 }
+export const viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 }
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en-US" className={`${bebas.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
+        <html lang="en-US" className={inter.variable}>
             <body className="antialiased">
                 <IntakeProvider>
                     <a href="#main" className="skip-link">Skip to content</a>

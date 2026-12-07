@@ -7,12 +7,12 @@
    use different class names and most of these rules will not apply.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 
 /* ── Page and card ──────────────────────────────────────────────────────── */
 body,
 .supernova {
-  background: #f8fafc !important;           /* site canvas */
+  background: #f3f3f2 !important;           /* site canvas */
 }
 
 .form-all {
@@ -20,11 +20,11 @@ body,
   margin: 24px auto !important;
   padding: 36px !important;
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;      /* site border */
-  border-radius: 4px !important;
+  border: 1px solid #e0e0de !important;      /* site border */
+  border-radius: 3px !important;
   box-shadow: none !important;
-  font-family: "Manrope", system-ui, sans-serif !important;
-  color: #0f172a !important;                 /* ink */
+  font-family: "Inter", system-ui, sans-serif !important;
+  color: #111111 !important;                 /* ink */
 }
 
 @media (max-width: 600px) {
@@ -39,22 +39,22 @@ body,
 .form-header-group {
   padding: 0 0 20px !important;
   margin: 0 0 24px !important;
-  border-bottom: 3px solid #b45309 !important; /* amber, like the active step bar */
+  border-bottom: 1px solid #e0e0de !important;
 }
 .form-header {
-  font-family: "Bebas Neue", Impact, sans-serif !important;
-  font-weight: 400 !important;
-  font-size: 34px !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 30px !important;
   line-height: 1.06 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.01em !important;
-  color: #0f172a !important;
+  text-transform: none !important;
+  letter-spacing: -0.03em !important;
+  color: #111111 !important;
 }
 .form-subHeader {
   margin-top: 8px !important;
   font-size: 15px !important;
   line-height: 1.55 !important;
-  color: #475569 !important;                 /* muted text, AA on white */
+  color: #525252 !important;                 /* muted text, AA on white */
 }
 
 /* ── Labels ─────────────────────────────────────────────────────────────── */
@@ -65,16 +65,16 @@ body,
   width: 100% !important;
   margin: 0 0 6px !important;
   padding: 0 !important;
-  font-family: "Manrope", system-ui, sans-serif !important;
+  font-family: "Inter", system-ui, sans-serif !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: #111111 !important;
 }
 .form-required { color: #b45309 !important; }
 .form-sub-label {
   margin-top: 4px !important;
   font-size: 13px !important;
-  color: #475569 !important;
+  color: #525252 !important;
 }
 
 /* ── Inputs, dropdowns, text areas ──────────────────────────────────────── */
@@ -91,13 +91,13 @@ body,
   max-width: 100% !important;
   min-height: 48px !important;
   padding: 0 14px !important;
-  border: 1px solid #64748b !important;      /* 4.8:1 on white (WCAG 1.4.11) */
-  border-radius: 7px !important;
+  border: 1px solid #737373 !important;      /* 4.8:1 on white (WCAG 1.4.11) */
+  border-radius: 2px !important;
   background: #ffffff !important;
   box-shadow: none !important;
-  font-family: "Manrope", system-ui, sans-serif !important;
+  font-family: "Inter", system-ui, sans-serif !important;
   font-size: 16px !important;                /* 16px stops iOS zooming on focus */
-  color: #0f172a !important;
+  color: #111111 !important;
   box-sizing: border-box !important;
 }
 .form-textarea,
@@ -113,7 +113,7 @@ body,
   background-position: right 14px center !important;
 }
 
-.form-all ::placeholder { color: #64748b !important; opacity: 1 !important; }
+.form-all ::placeholder { color: #737373 !important; opacity: 1 !important; }
 
 .form-textbox:focus,
 .form-dropdown:focus,
@@ -174,9 +174,9 @@ body,
   min-width: 0 !important;
   padding: 0 26px !important;
   border: 1px solid transparent !important;
-  border-radius: 7px !important;
+  border-radius: 2px !important;
   box-shadow: none !important;
-  font-family: "Manrope", system-ui, sans-serif !important;
+  font-family: "Inter", system-ui, sans-serif !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
@@ -195,10 +195,10 @@ body,
 /* Secondary: Back */
 .form-pagebreak-back {
   background: transparent !important;
-  border-color: #64748b !important;
-  color: #0f172a !important;
+  border-color: #737373 !important;
+  color: #111111 !important;
 }
-.form-pagebreak-back:hover { border-color: #0f172a !important; }
+.form-pagebreak-back:hover { border-color: #111111 !important; }
 
 .form-submit-button:focus-visible,
 .form-pagebreak-next:focus-visible,
@@ -212,25 +212,25 @@ body,
 .form-html p {
   font-size: 14px !important;
   line-height: 1.55 !important;
-  color: #475569 !important;
+  color: #525252 !important;
 }
 .form-html a { color: #b45309 !important; font-weight: 700 !important; }
 
 /* ── Progress bar, if "Show progress" is on for the page breaks ─────────── */
 .form-progress-bar,
-.jf-progress-bar { background: #e2e8f0 !important; height: 3px !important; }
+.jf-progress-bar { background: #e0e0de !important; height: 3px !important; }
 .form-progress-bar-fill,
 .jf-progress-bar-fill { background: #b45309 !important; }
 
 /* ── Thank-you page ─────────────────────────────────────────────────────── */
 .thankyou-wrapper,
 .form-all .thankyou-message {
-  font-family: "Manrope", system-ui, sans-serif !important;
-  color: #0f172a !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+  color: #111111 !important;
 }
 .thankyou-wrapper h1,
 .thankyou-wrapper h2 {
-  font-family: "Bebas Neue", Impact, sans-serif !important;
-  font-weight: 400 !important;
-  text-transform: uppercase !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
 }

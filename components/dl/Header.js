@@ -8,8 +8,8 @@ import { NAV } from "./nav"
 import Logo from "./Logo"
 import CtaButton from "./CtaButton"
 
-// header: solid white bar, 3px accent leading edge, plain nav with a short
-// underline on the active route, compact phone, one filled primary action.
+// header (Ridgeline): white bar, logo left, segmented nav box in the middle with the
+// active route filled black, phone and one action with its arrow tile on the right.
 export default function Header() {
     const [open, setOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
@@ -32,14 +32,13 @@ export default function Header() {
                 className="sticky top-0 z-[100] h-[68px] border-b border-[var(--border)] bg-white transition-shadow duration-200 lg:h-[78px]"
                 style={scrolled ? { boxShadow: "var(--shadow-header)" } : undefined}
             >
-                <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[var(--accent)]" />
                 <div className="shell flex h-full items-center gap-6">
                     <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
                         <Logo />
                     </Link>
 
-                    <nav aria-label="Primary" className="ms-auto hidden shrink-0 xl:block">
-                        <ul className="flex items-center gap-1 2xl:gap-2">
+                    <nav aria-label="Primary" className="mx-auto hidden shrink-0 xl:block">
+                        <ul className="dl-navbox">
                             {NAV.map((item) => (
                                 <li key={item.label}>
                                     {item.groups
@@ -50,20 +49,19 @@ export default function Header() {
                         </ul>
                     </nav>
 
-                    <div className="ms-auto hidden shrink-0 items-center gap-5 lg:flex xl:ms-4">
-                        <a href={site.phoneHref} className="flex items-center gap-2 [font-size:var(--t-control)] font-[650] text-[var(--ink)] hover:text-[var(--accent)]" aria-label={`Call ${site.phoneDisplay}`}>
-                            <Phone size={16} className="shrink-0 text-[var(--accent)]" />
-                            <span className="hidden min-[1400px]:inline">{site.phoneDisplay}</span>
+                    <div className="ms-auto hidden shrink-0 items-center gap-4 lg:flex xl:ms-0">
+                        <a href={site.phoneHref} className="flex items-center gap-2 [font-size:0.9375rem] font-[500] text-[var(--ink)] hover:underline" aria-label={`Call ${site.phoneDisplay}`}>
+                            <Phone size={16} className="shrink-0" />
+                            <span className="hidden min-[1440px]:inline">{site.phoneDisplay}</span>
                         </a>
-                        <span className="h-6 w-px bg-[var(--border)]" aria-hidden />
-                        <CtaButton className="inline-flex h-11 items-center rounded-[var(--r-control)] bg-[var(--accent)] px-4 text-[0.875rem] font-[700] text-white transition-colors hover:bg-[var(--accent-hover)]" icon={false}>
+                        <CtaButton className="dl-btn dl-btn--amber dl-btn--sm" icon={false}>
                             Book a Roof Audit
                         </CtaButton>
                     </div>
 
                     <div className="ms-auto flex items-center gap-1 lg:ms-0 xl:hidden">
                         <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} className="grid size-11 place-items-center lg:hidden">
-                            <Phone size={20} className="text-[var(--accent)]" />
+                            <Phone size={20} />
                         </a>
                         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="grid size-11 place-items-center text-[var(--ink)]">
                             <Menu size={22} />
@@ -128,7 +126,7 @@ function MobileMenu({ onClose }) {
         return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey) }
     }, [onClose])
 
-    const row = "flex min-h-[52px] items-center border-b border-[var(--border)] text-[1.0625rem] font-[650] text-[var(--ink)] hover:text-[var(--accent)]"
+    const row = "flex min-h-[52px] items-center border-b border-[var(--border)] text-[1.0625rem] font-[500] text-[var(--ink)]"
 
     return (
         <div className="fixed inset-0 z-[120] xl:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
@@ -152,8 +150,8 @@ function MobileMenu({ onClose }) {
                                             <div key={g.title} className="mt-2">
                                                 <p className="dl-nav__heading">{g.title}</p>
                                                 <ul>
-                                                    {g.items.map((l) => <li key={l.href}><Link href={l.href} onClick={onClose} className="flex min-h-[44px] items-center text-[1rem] text-[var(--ink)] hover:text-[var(--accent)]">{l.label}</Link></li>)}
-                                                    {g.href && <li><Link href={g.href} onClick={onClose} className="flex min-h-[44px] items-center gap-1.5 text-[1rem] font-[700] text-[var(--accent-text)]">{g.all} <ArrowRight size={15} aria-hidden /></Link></li>}
+                                                    {g.items.map((l) => <li key={l.href}><Link href={l.href} onClick={onClose} className="flex min-h-[44px] items-center text-[1rem] text-[var(--ink)] hover:underline">{l.label}</Link></li>)}
+                                                    {g.href && <li><Link href={g.href} onClick={onClose} className="flex min-h-[44px] items-center gap-1.5 text-[1rem] font-[600] text-[var(--ink)] underline decoration-[var(--accent)] decoration-2 underline-offset-4">{g.all} <ArrowRight size={15} aria-hidden /></Link></li>}
                                                 </ul>
                                             </div>
                                         ))}
@@ -169,10 +167,10 @@ function MobileMenu({ onClose }) {
                 <div className="shrink-0 space-y-3 px-6 pb-8 pt-2">
                     <CtaButton className="dl-btn dl-btn--amber w-full" icon={false}>Book a Roof Audit</CtaButton>
                     <a href={site.phoneHref} className="dl-btn dl-btn--outline w-full">
-                        <Phone size={16} className="text-[var(--accent)]" /> Call {site.phoneDisplay}
+                        Call {site.phoneDisplay}
                     </a>
                     <div className="space-y-2.5 pt-4 text-[0.95rem]">
-                        <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-[var(--accent)]"><Mail size={14} className="shrink-0" />{site.email}</a>
+                        <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:underline"><Mail size={14} className="shrink-0" />{site.email}</a>
                         <p className="flex items-start gap-2.5"><MapPin size={14} className="mt-1 shrink-0" />{site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}</p>
                     </div>
                 </div>

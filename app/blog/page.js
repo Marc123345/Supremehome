@@ -36,7 +36,7 @@ export default function Blog() {
                         </span>
                         <span className="flex flex-col justify-center p-7 lg:p-12">
                             <span className="dl-card__code">{lead.topic} · {lead.readMinutes} min read</span>
-                            <span className="mt-3 block font-display uppercase leading-[1.06] text-[var(--ink)] [font-size:var(--t-h2-minor)] group-hover:text-[var(--accent)]">{lead.title}</span>
+                            <span className="mt-3 block font-display leading-[1.06] text-[var(--ink)] [font-size:var(--t-h2-minor)] group-hover:text-[var(--accent)]">{lead.title}</span>
                             <span className="mt-4 block leading-[1.6] text-[var(--text-muted)]">{lead.excerpt}</span>
                             <span className="mt-6 text-[0.9rem] text-[var(--text-muted)]"><time dateTime={lead.date}>{formatDate(lead.date)}</time></span>
                             <span className="dl-card__more">Read the guide →</span>

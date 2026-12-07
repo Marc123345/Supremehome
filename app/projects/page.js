@@ -26,7 +26,6 @@ export default function Projects() {
                 <section key={p.slug} id={p.slug} className={`dl-sec ${i % 2 ? "dl-sec--concrete" : ""}`} aria-labelledby={`${p.slug}-h`}>
                     <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
                         <div className="lg:col-span-4">
-                            <p className="dl-eyebrow">{String(i + 1).padStart(2, "0")} · {p.type}</p>
                             <h2 id={`${p.slug}-h`} className="dl-h2 dl-h2--minor">{p.title}</h2>
                             <p className="mt-5 max-w-[60ch] leading-[1.7] text-[var(--text-muted)]">{p.summary}</p>
                         </div>

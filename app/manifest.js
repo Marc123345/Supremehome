@@ -7,8 +7,8 @@ export default function manifest() {
         description: "Commercial roof coating and restoration across Illinois.",
         start_url: "/",
         display: "browser",
-        background_color: "#0F172A",
-        theme_color: "#0F172A",
+        background_color: "#111111",
+        theme_color: "#111111",
         icons: [
             { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
             { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
