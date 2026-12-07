@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Drylanders intake form: Jotform custom CSS
+   Matches the site's "Request a Commercial Site Audit" form.
+
+   Where to paste: Jotform Form Builder > Form Designer (paint roller) >
+   Styles > Inject Custom CSS. Use a Classic Form (not Card Form); Card Forms
+   use different class names and most of these rules will not apply.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap");
+
+/* ── Page and card ──────────────────────────────────────────────────────── */
+body,
+.supernova {
+  background: #f8fafc !important;           /* site canvas */
+}
+
+.form-all {
+  max-width: 560px !important;
+  margin: 24px auto !important;
+  padding: 36px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;      /* site border */
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
+  color: #0f172a !important;                 /* ink */
+}
+
+@media (max-width: 600px) {
+  .form-all { margin: 0 !important; padding: 24px 20px !important; border-left: 0 !important; border-right: 0 !important; }
+}
+
+/* Remove Jotform's default row padding so spacing comes from the rules below */
+.form-line { padding: 0 !important; margin: 0 0 18px !important; }
+.form-line-active { background: transparent !important; }
+
+/* ── Heading ────────────────────────────────────────────────────────────── */
+.form-header-group {
+  padding: 0 0 20px !important;
+  margin: 0 0 24px !important;
+  border-bottom: 3px solid #b45309 !important; /* amber, like the active step bar */
+}
+.form-header {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 34px !important;
+  line-height: 1.06 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.01em !important;
+  color: #0f172a !important;
+}
+.form-subHeader {
+  margin-top: 8px !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: #475569 !important;                 /* muted text, AA on white */
+}
+
+/* ── Labels ─────────────────────────────────────────────────────────────── */
+.form-label,
+.form-label-top,
+.form-label-left {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+.form-required { color: #b45309 !important; }
+.form-sub-label {
+  margin-top: 4px !important;
+  font-size: 13px !important;
+  color: #475569 !important;
+}
+
+/* ── Inputs, dropdowns, text areas ──────────────────────────────────────── */
+.form-textbox,
+.form-dropdown,
+.form-textarea,
+.form-all input[type="text"],
+.form-all input[type="email"],
+.form-all input[type="tel"],
+.form-all input[type="number"],
+.form-all select,
+.form-all textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  padding: 0 14px !important;
+  border: 1px solid #64748b !important;      /* 4.8:1 on white (WCAG 1.4.11) */
+  border-radius: 7px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
+  font-size: 16px !important;                /* 16px stops iOS zooming on focus */
+  color: #0f172a !important;
+  box-sizing: border-box !important;
+}
+.form-textarea,
+.form-all textarea { min-height: 120px !important; padding: 12px 14px !important; }
+
+.form-all select,
+.form-dropdown {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230f172a' stroke-width='2'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+}
+
+.form-all ::placeholder { color: #64748b !important; opacity: 1 !important; }
+
+.form-textbox:focus,
+.form-dropdown:focus,
+.form-textarea:focus,
+.form-all input:focus,
+.form-all select:focus,
+.form-all textarea:focus {
+  outline: 2px solid #b45309 !important;
+  outline-offset: 1px !important;
+  border-color: #b45309 !important;
+  box-shadow: none !important;
+}
+
+/* Two-column name / city + ZIP rows stack on phones */
+.form-sub-label-container { margin-bottom: 0 !important; }
+@media (max-width: 600px) {
+  .form-sub-label-container { display: block !important; width: 100% !important; margin: 0 0 12px !important; }
+}
+
+/* ── Errors ─────────────────────────────────────────────────────────────── */
+.form-line-error { background: transparent !important; }
+.form-line-error .form-textbox,
+.form-line-error .form-dropdown,
+.form-line-error input,
+.form-line-error select { border-color: #b91c1c !important; }
+.form-error-message,
+.form-button-error {
+  margin-top: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #b91c1c !important;
+}
+.form-error-message img,
+.form-error-arrow { display: none !important; }
+
+/* ── Buttons (submit + page-break Next/Back) ────────────────────────────── */
+.form-buttons-wrapper,
+.form-pagebreak {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  justify-content: flex-start !important;
+  padding: 8px 0 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.form-pagebreak > div { float: none !important; width: auto !important; }
+
+.form-submit-button,
+.form-pagebreak-next,
+.form-pagebreak-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 52px !important;
+  min-width: 0 !important;
+  padding: 0 26px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-family: "Manrope", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s, border-color 0.15s !important;
+}
+/* Primary: amber (white on #b45309 = 5.0:1) */
+.form-submit-button,
+.form-pagebreak-next {
+  background: #b45309 !important;
+  color: #ffffff !important;
+}
+.form-submit-button:hover,
+.form-pagebreak-next:hover { background: #92400e !important; }
+/* Secondary: Back */
+.form-pagebreak-back {
+  background: transparent !important;
+  border-color: #64748b !important;
+  color: #0f172a !important;
+}
+.form-pagebreak-back:hover { border-color: #0f172a !important; }
+
+.form-submit-button:focus-visible,
+.form-pagebreak-next:focus-visible,
+.form-pagebreak-back:focus-visible {
+  outline: 3px solid #b45309 !important;
+  outline-offset: 3px !important;
+}
+
+/* ── Small print (use a Paragraph/Text element under the button) ────────── */
+.form-html,
+.form-html p {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: #475569 !important;
+}
+.form-html a { color: #b45309 !important; font-weight: 700 !important; }
+
+/* ── Progress bar, if "Show progress" is on for the page breaks ─────────── */
+.form-progress-bar,
+.jf-progress-bar { background: #e2e8f0 !important; height: 3px !important; }
+.form-progress-bar-fill,
+.jf-progress-bar-fill { background: #b45309 !important; }
+
+/* ── Thank-you page ─────────────────────────────────────────────────────── */
+.thankyou-wrapper,
+.form-all .thankyou-message {
+  font-family: "Manrope", system-ui, sans-serif !important;
+  color: #0f172a !important;
+}
+.thankyou-wrapper h1,
+.thankyou-wrapper h2 {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+}
