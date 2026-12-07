@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════
-   DRYLANDERS — design system taken from the Supremehome build
-   (~/my-react-app/supremehome): white bar with a 3px accent edge, Bebas
+   DRYLANDERS — design system
+   white bar with a 3px accent edge, Bebas
    uppercase display heads over Manrope body, dark photo hero with a
    left-weighted scrim, numbered index lists, coequal panels, one dark
    proof band, a process spine, a single accent CTA band, and the split
    ink/white footer over an accent bottom bar.
 
-   Supremehome's red is replaced by the spec's Technical Safety Amber, and
+   The template red is replaced by the spec's Technical Safety Amber, and
    its ink by Deep Industrial Slate. Amber stays on actions and navigation
    cues only (spec §1).
    ═══════════════════════════════════════════════════════════════════════ */
@@ -29,7 +29,7 @@
   --text-muted: #475569;
   --border: #e2e8f0;        /* Structural Steel */
 
-  /* Type roles (Supremehome file 04 §4) */
+  /* Type roles (file 04 §4) */
   --t-h1: clamp(2.375rem, 1.6rem + 3.4vw, 4.5rem);
   --t-h2: clamp(2rem, 1.55rem + 2vw, 3.5rem);
   --t-h2-minor: clamp(1.75rem, 1.5rem + 1.1vw, 2.625rem);
@@ -153,7 +153,7 @@ body {
   .dl-prose > div:first-child h2 { margin-top: 0; }
   .dl-prose p { margin: 0 0 1.1rem; max-width: 68ch; color: var(--ink); line-height: 1.7; }
 
-  /* ── Buttons (Supremehome: 52px rectangles on a 7px radius) ─ */
+  /* ── Buttons (52px rectangles on a 7px radius) ─ */
   .dl-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
     min-height: 52px; padding: 0 1.6rem; border-radius: var(--r-control);
@@ -179,7 +179,7 @@ body {
     text-decoration: underline; text-underline-offset: 4px;
   }
 
-  /* ── Numbered index (Supremehome CapabilityIndex) ────────── */
+  /* ── Numbered index (CapabilityIndex) ────────── */
   .dl-index { list-style: none; margin: 0; padding: 0; }
   .dl-index > li {
     display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem;
@@ -194,7 +194,7 @@ body {
   .dl-sec--slate .dl-index p { color: rgba(255, 255, 255, 0.7); }
   .dl-sec--slate .dl-index__n { color: var(--accent-bright); }
 
-  /* Dash list (Supremehome assessment criteria) */
+  /* Dash list (assessment criteria) */
   .dl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
   .dl-checks > li { position: relative; padding-left: 1.5rem; line-height: 1.6; }
   .dl-checks > li::before { content: ""; position: absolute; left: 0; top: 0.8em; height: 1px; width: 0.75rem; background: var(--accent); }
@@ -203,7 +203,7 @@ body {
   .dl-sec--slate .dl-checks > li::before { background: var(--accent-bright); }
   .dl-sec--slate .dl-checks strong { color: #fff; }
 
-  /* ── Cards (Supremehome SolutionPair panel) ──────────────── */
+  /* ── Cards (SolutionPair panel) ──────────────── */
   .dl-grid { display: grid; gap: 1.5rem; }
   @media (min-width: 640px) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
@@ -230,7 +230,7 @@ body {
   }
   .dl-card__more { margin-top: auto; padding-top: 1.25rem; font-size: 0.9375rem; font-weight: 700; color: var(--accent); }
 
-  /* ── Process spine (Supremehome AssessmentAndProcess) ────── */
+  /* ── Process spine (AssessmentAndProcess) ────── */
   .dl-spine { list-style: none; margin: 0; padding: 0; }
   .dl-spine > li { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; padding-bottom: 2.25rem; }
   .dl-spine > li:last-child { padding-bottom: 0; }
@@ -255,7 +255,7 @@ body {
   .dl-sec--slate .dl-spine p, .dl-sec--slate .dl-spine__phase { color: rgba(255, 255, 255, 0.65); }
   .dl-sec--slate .dl-tags li { border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.85); }
 
-  /* ── Record (Supremehome ProjectProof facts) ─────────────── */
+  /* ── Record (ProjectProof facts) ─────────────── */
   .dl-record { border: 1px solid var(--border); border-radius: var(--r-frame); background: var(--paper); overflow: hidden; }
   .dl-record__head {
     padding: 0.9rem 1.25rem; background: var(--ink); color: #fff;
@@ -298,7 +298,7 @@ body {
   .dl-crumbs a:hover { color: #fff; text-decoration: underline; }
   .dl-crumbs [aria-current] { color: var(--accent-bright); }
 
-  /* ── FAQ (Supremehome BuyerQuestions, native <details>) ──── */
+  /* ── FAQ (BuyerQuestions, native <details>) ──── */
   .dl-faq details { border-top: 1px solid var(--border); }
   .dl-faq details:last-child { border-bottom: 1px solid var(--border); }
   .dl-faq summary {

@@ -1,4 +1,4 @@
-// Supremehome BuyerQuestions: native <details>, so answers render without JS and stay
+// BuyerQuestions: native <details>, so answers render without JS and stay
 // in the DOM for crawlers and answer engines. First item open.
 export default function Faq({ items }) {
     return (

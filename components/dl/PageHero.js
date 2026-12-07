@@ -3,7 +3,7 @@ import { Phone } from "lucide-react"
 import { site } from "@/lib/site"
 import CtaButton from "./CtaButton"
 
-// Supremehome interior hero: full-bleed photo under a left-weighted slate scrim, breadcrumb,
+// interior hero: full-bleed photo under a left-weighted slate scrim, breadcrumb,
 // accent rule + eyebrow, Bebas headline, accent line along the bottom edge.
 export default function PageHero({ crumbs = [], h1, sub, image = "chicago-skyline", eyebrow, cta = true }) {
     return (

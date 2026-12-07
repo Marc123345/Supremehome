@@ -8,7 +8,7 @@ import { NAV, RESOURCES } from "./nav"
 import Logo from "./Logo"
 import CtaButton from "./CtaButton"
 
-// Supremehome header: solid white bar, 3px accent leading edge, plain nav with a short
+// header: solid white bar, 3px accent leading edge, plain nav with a short
 // underline on the active route, compact phone, one filled primary action.
 export default function Header() {
     const [open, setOpen] = useState(false)

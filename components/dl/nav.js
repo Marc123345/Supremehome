@@ -1,6 +1,6 @@
 import { SYSTEMS, SUBSTRATES, LOCATIONS } from "@/lib/content"
 
-// Supremehome rule: the bar carries plain destinations, no mega-dropdowns. The hub pages,
+// rule: the bar carries plain destinations, no mega-dropdowns. The hub pages,
 // mobile menu and footer carry the deeper silo links.
 export const NAV = [
     { label: "Systems", href: "/systems/" },

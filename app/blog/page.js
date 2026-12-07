@@ -29,7 +29,7 @@ export default function Blog() {
 
             <section className="dl-sec">
                 <div className="shell">
-                    {/* Lead post: Supremehome split panel */}
+                    {/* Lead post: split panel */}
                     <Link href={`/blog/${lead.slug}/`} className="group grid overflow-hidden rounded-[var(--r-frame)] border border-[var(--border)] transition-colors hover:border-[var(--ink)] lg:grid-cols-2">
                         <span className="block aspect-[16/10] overflow-hidden bg-[var(--surface-muted)] lg:aspect-auto">
                             <img src={`/img/${lead.image}-1600.webp`} alt="" width="1600" height="1000" className="h-full w-full object-cover" />

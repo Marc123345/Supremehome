@@ -1,4 +1,4 @@
-// Supremehome section head: small uppercase label, Bebas H2, muted lead capped at 68ch.
+// section head: small uppercase label, Bebas H2, muted lead capped at 68ch.
 export default function SectionTitle({ tagline, title, center = false, light = false, minor = false, children, id }) {
     return (
         <div className={`dl-title ${center ? "dl-title--center" : ""}`}>

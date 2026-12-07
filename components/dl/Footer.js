@@ -5,7 +5,7 @@ import { FOOTER_SYSTEMS, FOOTER_SUBSTRATES, FOOTER_LOCATIONS, RESOURCES } from "
 import Logo from "./Logo"
 import { LEGAL_LINKS } from "./LegalPage"
 
-// Supremehome footer: split panel (slate left, white right) over a solid accent bottom bar,
+// footer: split panel (slate left, white right) over a solid accent bottom bar,
 // with the two-line display tagline above the closing action.
 export default function Footer() {
     const year = new Date().getFullYear()

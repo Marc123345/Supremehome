@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-// Process spine (Supremehome "From assessment to closeout").
+// Process spine ("From assessment to closeout").
 export function ProtocolSteps({ steps }) {
     return (
         <ol className="dl-spine">
@@ -19,7 +19,7 @@ export function ProtocolSteps({ steps }) {
     )
 }
 
-// Numbered index (Supremehome CapabilityIndex). items: [title, text]
+// Numbered index (CapabilityIndex). items: [title, text]
 export function Checks({ items }) {
     return (
         <ol className="dl-index">
@@ -36,12 +36,12 @@ export function Checks({ items }) {
     )
 }
 
-// Plain dash list (Supremehome assessment criteria). items: ReactNode[]
+// Plain dash list (assessment criteria). items: ReactNode[]
 export function Dashes({ items }) {
     return <ul className="dl-checks">{items.map((it, i) => <li key={i}><span>{it}</span></li>)}</ul>
 }
 
-// Bordered panels (Supremehome SolutionPair). items: [{ href, code, title, text, image, more }]
+// Bordered panels (SolutionPair). items: [{ href, code, title, text, image, more }]
 export function LinkCards({ items }) {
     return (
         <div className="dl-grid">

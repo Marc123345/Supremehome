@@ -32,7 +32,7 @@ const AUDIT_CRITERIA = [
 ]
 
 /**
- * Homepage, laid out on the Supremehome sequence:
+ * Homepage, laid out on the sequence:
  *   1 hero (dark photo, left-weighted scrim)   6 blog guides (the dark band)
  *   2 (standards strip removed Dec 2026)       7 audit criteria + process spine
  *   3 restoration vs tear-off                  8 buyer questions

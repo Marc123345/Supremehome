@@ -1,14 +1,14 @@
 // Text wordmark until Drylanders supplies a logo file (LAUNCH BLOCKER).
-// Set in the Supremehome display face so it sits with the headings.
+// Set in the display face (Bebas Neue) so it sits with the headings.
 export default function Logo({ light = false, size = "md" }) {
     const big = size === "lg"
     return (
         <span className={`inline-flex items-center gap-3 ${light ? "text-white" : "text-[var(--ink)]"}`}>
             <span className={`grid shrink-0 place-items-center rounded-[var(--r-frame)] ${light ? "bg-white/10" : "bg-[var(--ink)]"} ${big ? "size-12" : "size-10"}`} aria-hidden="true">
-                <svg width={big ? 26 : 22} height={big ? 26 : 22} viewBox="0 0 24 24" fill="none">
-                    <path d="M2 11.5 12 4l10 7.5" stroke="#F59E0B" strokeWidth="2.4" />
-                    <path d="M5 13v7h14v-7" stroke="#fff" strokeWidth="2" />
-                    <path d="M9 20v-4.5h6V20" stroke="#fff" strokeWidth="2" />
+                <svg width={big ? 30 : 26} height={big ? 30 : 26} viewBox="3 4 26 24" fill="none">
+                    <path d="M4.5 15.2 16 6.6l11.5 8.6" stroke="#F59E0B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M8.6 15.6 16 10.2l7.4 5.4V26H8.6z" fill="#fff" />
+                    <rect x="13.6" y="19.2" width="4.8" height="6.8" fill="#0F172A" />
                 </svg>
             </span>
             <span className="leading-none">
