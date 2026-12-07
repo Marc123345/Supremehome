@@ -1,10 +1,10 @@
 'use client'
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, Phone, X, Mail, MapPin } from "lucide-react"
+import { Menu, Phone, X, Mail, MapPin, ChevronDown, ArrowRight } from "lucide-react"
 import { site } from "@/lib/site"
-import { NAV, RESOURCES } from "./nav"
+import { NAV } from "./nav"
 import Logo from "./Logo"
 import CtaButton from "./CtaButton"
 
@@ -38,27 +38,22 @@ export default function Header() {
                         <Logo />
                     </Link>
 
-                    <nav aria-label="Primary" className="ms-auto hidden shrink-0 items-center gap-6 xl:flex 2xl:gap-8">
-                        {NAV.map((item) => {
-                            const active = isActive(item.href)
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    aria-current={active ? "page" : undefined}
-                                    className={`relative shrink-0 whitespace-nowrap py-1 [font-size:var(--t-control)] font-[650] transition-colors ${active ? "text-[var(--accent)]" : "text-[var(--ink)] hover:text-[var(--accent)]"}`}
-                                >
-                                    {item.label}
-                                    {active && <span aria-hidden className="absolute -bottom-0.5 left-0 h-[2px] w-6 bg-[var(--accent)]" />}
-                                </Link>
-                            )
-                        })}
+                    <nav aria-label="Primary" className="ms-auto hidden shrink-0 xl:block">
+                        <ul className="flex items-center gap-1 2xl:gap-2">
+                            {NAV.map((item) => (
+                                <li key={item.label}>
+                                    {item.groups
+                                        ? <NavDropdown item={item} active={item.match.some((m) => pathname.startsWith(m))} pathname={pathname} />
+                                        : <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={`dl-nav__link ${isActive(item.href) ? "is-active" : ""}`}>{item.label}</Link>}
+                                </li>
+                            ))}
+                        </ul>
                     </nav>
 
-                    <div className="ms-auto hidden shrink-0 items-center gap-4 lg:flex xl:ms-0">
+                    <div className="ms-auto hidden shrink-0 items-center gap-5 lg:flex xl:ms-4">
                         <a href={site.phoneHref} className="flex items-center gap-2 [font-size:var(--t-control)] font-[650] text-[var(--ink)] hover:text-[var(--accent)]" aria-label={`Call ${site.phoneDisplay}`}>
                             <Phone size={16} className="shrink-0 text-[var(--accent)]" />
-                            <span className="hidden 2xl:inline">{site.phoneDisplay}</span>
+                            <span className="hidden min-[1400px]:inline">{site.phoneDisplay}</span>
                         </a>
                         <span className="h-6 w-px bg-[var(--border)]" aria-hidden />
                         <CtaButton className="inline-flex h-11 items-center rounded-[var(--r-control)] bg-[var(--accent)] px-4 text-[0.875rem] font-[700] text-white transition-colors hover:bg-[var(--accent-hover)]" icon={false}>
@@ -79,6 +74,48 @@ export default function Header() {
 
             {open && <MobileMenu onClose={() => setOpen(false)} />}
         </>
+    )
+}
+
+// Desktop dropdown (disclosure pattern): opens on click or hover, closes on Escape,
+// outside click, focus leaving the panel, or navigation.
+function NavDropdown({ item, active, pathname }) {
+    const [open, setOpen] = useState(false)
+    const ref = useRef(null)
+    const timer = useRef(null)
+    useEffect(() => setOpen(false), [pathname])
+    useEffect(() => {
+        if (!open) return
+        const onDoc = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+        const onKey = (e) => { if (e.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus() } }
+        document.addEventListener("pointerdown", onDoc)
+        document.addEventListener("keydown", onKey)
+        return () => { document.removeEventListener("pointerdown", onDoc); document.removeEventListener("keydown", onKey) }
+    }, [open])
+    const enter = () => { clearTimeout(timer.current); setOpen(true) }
+    const leave = () => { timer.current = setTimeout(() => setOpen(false), 150) }
+    const id = `nav-${item.label.toLowerCase()}`
+    const wide = item.groups.length > 1
+    return (
+        <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}
+            onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget)) setOpen(false) }}>
+            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={`dl-nav__link ${active ? "is-active" : ""}`}>
+                {item.label}<ChevronDown size={15} aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`} />
+            </button>
+            <div id={id} hidden={!open} className={`dl-nav__panel ${wide ? "is-wide" : ""}`}>
+                {item.groups.map((g) => (
+                    <div key={g.title}>
+                        <p className="dl-nav__heading">{g.title}</p>
+                        <ul>
+                            {g.items.map((l) => (
+                                <li key={l.href}><Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="dl-nav__item">{l.label}</Link></li>
+                            ))}
+                        </ul>
+                        {g.href && <Link href={g.href} className="dl-nav__all">{g.all} <ArrowRight size={14} aria-hidden /></Link>}
+                    </div>
+                ))}
+            </div>
+        </div>
     )
 }
 
@@ -106,16 +143,26 @@ function MobileMenu({ onClose }) {
 
                 <nav aria-label="Mobile" className="flex-1 px-6 py-4">
                     <ul>
-                        {NAV.map((item) => (
+                        {NAV.map((item) => item.groups ? (
+                            <li key={item.label}>
+                                <details className="dl-mnav">
+                                    <summary className={row}>{item.label}<ChevronDown size={18} aria-hidden className="dl-mnav__chev ms-auto" /></summary>
+                                    <div className="pb-3">
+                                        {item.groups.map((g) => (
+                                            <div key={g.title} className="mt-2">
+                                                <p className="dl-nav__heading">{g.title}</p>
+                                                <ul>
+                                                    {g.items.map((l) => <li key={l.href}><Link href={l.href} onClick={onClose} className="flex min-h-[44px] items-center text-[1rem] text-[var(--ink)] hover:text-[var(--accent)]">{l.label}</Link></li>)}
+                                                    {g.href && <li><Link href={g.href} onClick={onClose} className="flex min-h-[44px] items-center gap-1.5 text-[1rem] font-[700] text-[var(--accent-text)]">{g.all} <ArrowRight size={15} aria-hidden /></Link></li>}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </details>
+                            </li>
+                        ) : (
                             <li key={item.href}><Link href={item.href} onClick={onClose} className={row}>{item.label}</Link></li>
                         ))}
-                    </ul>
-                    <p className="mb-1 mt-8 [font-size:var(--t-label)] font-[700] uppercase tracking-[0.16em] text-[var(--text-muted)]">Resources</p>
-                    <ul>
-                        {RESOURCES.filter((r) => !NAV.some((n) => n.href === r.href)).map((item) => (
-                            <li key={item.href}><Link href={item.href} onClick={onClose} className={row}>{item.label}</Link></li>
-                        ))}
-                        <li><Link href="/contact/" onClick={onClose} className={row}>Contact</Link></li>
                     </ul>
                 </nav>
 
