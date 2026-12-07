@@ -4,16 +4,16 @@ import { SYSTEMS, SUBSTRATES, LOCATIONS } from "@/lib/content"
 // mobile menu and footer carry the deeper silo links.
 export const NAV = [
     { label: "Systems", href: "/systems/" },
-    { label: "Substrates", href: "/substrates/" },
+    { label: "Roof Types", href: "/substrates/" },
     { label: "Cost Calculator", href: "/illinois-commercial-roof-cost-calculator/" },
     { label: "Our Work", href: "/projects/" },
     { label: "Blog", href: "/blog/" },
     { label: "Locations", href: "/locations/" },
-    { label: "Inspection Protocol", href: "/commercial-roof-inspection-protocol/" },
+    { label: "Roof Audit", href: "/commercial-roof-inspection-protocol/" },
 ]
 
 export const RESOURCES = [
-    { label: "Commercial Roof Inspection Protocol", href: "/commercial-roof-inspection-protocol/" },
+    { label: "Commercial Roof Inspection", href: "/commercial-roof-inspection-protocol/" },
     { label: "Section 179 Roofing Tax Deduction", href: "/section-179-roofing-tax-deduction-illinois/" },
     { label: "Illinois Cost Calculator", href: "/illinois-commercial-roof-cost-calculator/" },
 ]

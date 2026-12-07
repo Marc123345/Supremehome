@@ -62,7 +62,7 @@ export default function Header() {
                         </a>
                         <span className="h-6 w-px bg-[var(--border)]" aria-hidden />
                         <CtaButton className="inline-flex h-11 items-center rounded-[var(--r-control)] bg-[var(--accent)] px-4 text-[0.875rem] font-[700] text-white transition-colors hover:bg-[var(--accent-hover)]" icon={false}>
-                            Request Site Audit
+                            Book a Roof Audit
                         </CtaButton>
                     </div>
 
@@ -120,7 +120,7 @@ function MobileMenu({ onClose }) {
                 </nav>
 
                 <div className="shrink-0 space-y-3 px-6 pb-8 pt-2">
-                    <CtaButton className="dl-btn dl-btn--amber w-full" icon={false}>Request Commercial Site Audit</CtaButton>
+                    <CtaButton className="dl-btn dl-btn--amber w-full" icon={false}>Book a Roof Audit</CtaButton>
                     <a href={site.phoneHref} className="dl-btn dl-btn--outline w-full">
                         <Phone size={16} className="text-[var(--accent)]" /> Call {site.phoneDisplay}
                     </a>

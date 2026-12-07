@@ -27,26 +27,26 @@ export default function CalculatorPage() {
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Cost Calculator", path }]), app)} />
-            <PageHero crumbs={[{ name: "Cost Calculator", path }]} eyebrow="Interactive Illinois Commercial Roof Cost Estimator" h1="Illinois Commercial Roof Restoration vs. Tear-Off Calculator"
-                sub="Rough planning estimates for restoration and tear-off cost, based on typical Illinois ranges. Not a quote." image="chicago-skyline" cta={false} />
+            <PageHero crumbs={[{ name: "Cost Calculator", path }]} eyebrow="Cost estimator" h1="Illinois Roof Restoration vs. Tear-Off Cost Calculator"
+                sub="A rough estimate of restoring vs. replacing your roof, based on typical Illinois prices. It is a planning tool, not a quote." image="chicago-skyline" cta={false} />
             <section className="dl-sec">
                 <div className="global-container">
                     <Calculator />
-                    <p className="dl-footnote">Illustration: a 25,000 sq. ft. EPDM roof under a 15-year coating specification models at roughly $85,000 – $105,000 for restoration against $235,000 – $290,000 for tear-off and new single-ply, with about 35 tons of C&amp;D waste diverted. Values provided are for preliminary structural modeling purposes.</p>
+                    <p className="dl-footnote">Example: a 25,000 sq. ft. EPDM roof with a 15-year coating comes out at roughly $85,000 – $105,000 for restoration against $235,000 – $290,000 for tear-off and new single-ply, with about 35 tons of construction waste kept out of landfill. Estimates are for early planning only.</p>
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
-                    <SectionTitle tagline="Section 179 & Expensing Guidance" title="Commercial Tax Accounting Breakdown" />
+                    <SectionTitle tagline="Tax notes" title="How each option may be treated for taxes" />
                     <Checks items={[
-                        ["Possible Repair Treatment", "A fluid-applied restoration that maintains an existing roof may be treated as a repair under Treas. Reg. § 1.263(a)-3, which can allow the cost to be deducted in the year incurred."],
-                        ["Replacement Treatment", "A full tear-off and replacement is generally a capital improvement, commonly depreciated over 39 years under MACRS, although Section 179 may allow faster expensing within its limits."],
-                        ["Statutory Disclaimer", "Values provided are for preliminary structural modeling purposes. Tax laws vary by corporate entity, previous building basis, and qualified Section 179 thresholds. Facility executives must verify capital treatment with their CPA or tax counsel."],
+                        ["Restoration: possibly a repair", "A coating that maintains your existing roof may count as a repair under Treas. Reg. § 1.263(a)-3, which can let you deduct the cost in the year you pay for it."],
+                        ["Replacement: usually a capital improvement", "A full tear-off and replacement is generally depreciated over 39 years under MACRS, although Section 179 may allow faster expensing within its limits."],
+                        ["Check with your CPA", "These figures are for early planning only. Tax treatment depends on your business entity, the building's tax basis and Section 179 limits. Confirm it with your CPA or tax adviser."],
                     ]} />
                     <p className="dl-footnote">{CPA_DISCLAIMER}</p>
                 </div>
             </section>
-            <CtaBand title="Turn the model into a site-verified number." text="An on-site audit with infrared moisture scanning and core cuts replaces the estimate with a written proposal." />
+            <CtaBand title="Turn this estimate into a real price." text="An on-site audit with an infrared moisture scan and core samples replaces the estimate with a written proposal." />
         </>
     )
 }

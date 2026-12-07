@@ -41,15 +41,15 @@ export default async function LocationPage({ params }) {
                 <div className="global-container">
                     <div className="dl-split">
                         <div>
-                            <SectionTitle tagline="Unique Industrial Infrastructure Profile" title={`Restoring ${l.place} commercial roofs`} />
+                            <SectionTitle tagline="About this market" title={`Restoring ${l.place} commercial roofs`} />
                             <p className="dl-lead">{l.profile}</p>
                         </div>
                         <div className="dl-record">
-                            <div className="dl-record__head">[Market Profile]: {l.name}</div>
+                            <div className="dl-record__head">At a glance: {l.name}</div>
                             <dl>
-                                <dt>Core Industrial Substrates</dt><dd>{l.substrates}</dd>
-                                <dt>Site Friction Triggers</dt><dd>{l.friction}</dd>
-                                <dt>Regulatory &amp; Environmental Anchors</dt><dd>{l.anchors}</dd>
+                                <dt>Common roof types</dt><dd>{l.substrates}</dd>
+                                <dt>Site challenges</dt><dd>{l.friction}</dd>
+                                <dt>Local rules &amp; costs</dt><dd>{l.anchors}</dd>
                                 <dt>Phone</dt><dd><a href={site.phoneHref}>{site.phoneDisplay}</a></dd>
                             </dl>
                         </div>
@@ -59,7 +59,7 @@ export default async function LocationPage({ params }) {
 
             <section className="dl-sec dl-sec--slate">
                 <div className="global-container">
-                    <SectionTitle light tagline="Regional Climate & Code Compliance" title={`Climate and code realities in ${l.place}`}>{l.climate}</SectionTitle>
+                    <SectionTitle light tagline="Climate and codes" title={`Climate and code realities in ${l.place}`}>{l.climate}</SectionTitle>
                     <ul className="dl-checks">
                         <li><strong>Energy:</strong> Reflective coatings can reduce rooftop heat gain. Energy code and cool roof requirements depend on the building and product and are confirmed for each project.</li>
                         <li><strong>Waste:</strong> Leaving the existing roof in place keeps most roofing material out of county landfills.</li>
@@ -70,8 +70,8 @@ export default async function LocationPage({ params }) {
 
             <section className="dl-sec">
                 <div className="global-container">
-                    <SectionTitle tagline="Common substrates here" title={`${l.place} roof types we restore`} />
-                    <LinkCards items={l.substrateLinks.map((slug) => { const s = bySlug(SUBSTRATES, slug); return { href: `/substrates/${slug}/`, code: s.short, title: s.name, text: s.problem, more: "Substrate diagnostics" } })} />
+                    <SectionTitle tagline="Common roof types here" title={`${l.place} roof types we restore`} />
+                    <LinkCards items={l.substrateLinks.map((slug) => { const s = bySlug(SUBSTRATES, slug); return { href: `/substrates/${slug}/`, code: s.short, title: s.name, text: s.problem, more: "How we fix it" } })} />
                 </div>
             </section>
 
@@ -79,13 +79,13 @@ export default async function LocationPage({ params }) {
                 <div className="global-container">
                     <SectionTitle tagline="Restoration vs. tear-off" title={`What restoration saves in ${l.county}`} />
                     <CapexCompare />
-                    <p style={{ marginTop: 20 }}><Link href="/illinois-commercial-roof-cost-calculator/" className="dl-btn dl-btn--outline">Model your facility in the Cap-Ex calculator</Link></p>
+                    <p style={{ marginTop: 20 }}><Link href="/illinois-commercial-roof-cost-calculator/" className="dl-btn dl-btn--outline">Estimate your roof in the cost calculator</Link></p>
                 </div>
             </section>
 
             <section className="dl-sec dl-sec--slate">
                 <div className="global-container">
-                    <SectionTitle light tagline="Protocol" title="The 5-Step Commercial Restoration Protocol" />
+                    <SectionTitle light tagline="How it works" title="Five steps from inspection to handover" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
             </section>
@@ -100,7 +100,7 @@ export default async function LocationPage({ params }) {
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
                     <SectionTitle tagline="Other Illinois markets" title="Nearby service areas" />
-                    <LinkCards items={LOCATIONS.filter((x) => x.slug !== l.slug).map((x) => ({ href: `/locations/${x.slug}/`, code: x.county, title: x.name, text: x.substrates, more: "Market profile" }))} />
+                    <LinkCards items={LOCATIONS.filter((x) => x.slug !== l.slug).map((x) => ({ href: `/locations/${x.slug}/`, code: x.county, title: x.name, text: x.substrates, more: "See this market" }))} />
                 </div>
             </section>
             <CtaBand />

@@ -43,7 +43,7 @@ export default async function SystemPage({ params }) {
                         <aside className="lg:sticky lg:top-28 lg:self-start">
                             <img src={`/img/${s.image}-800.webp`} alt={`${s.name} being applied to a commercial roof`} width="800" height="533" loading="lazy" className="mb-5 block h-auto w-full rounded-[var(--r-frame)]" />
                             <div className="dl-record">
-                                <div className="dl-record__head">Compatible substrates</div>
+                                <div className="dl-record__head">Works on these roof types</div>
                                 <ul className="list-unstyled" style={{ margin: 0 }}>
                                     {s.substrates.map((slug) => {
                                         const sub = bySlug(SUBSTRATES, slug)
@@ -59,7 +59,7 @@ export default async function SystemPage({ params }) {
             {s.spec && (
                 <section className="dl-sec dl-sec--concrete">
                     <div className="global-container">
-                        <SectionTitle tagline="Specification" title={s.spec.h} />
+                        <SectionTitle tagline="Product performance" title={s.spec.h} />
                         <SpecCards spec={s.spec} />
                     </div>
                 </section>
@@ -68,7 +68,7 @@ export default async function SystemPage({ params }) {
             {s.warranty && (
                 <section className="dl-sec">
                     <div className="global-container">
-                        <SectionTitle tagline="Thickness Specification" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
+                        <SectionTitle tagline="Coating thickness" title={s.warranty.h}>{s.warranty.intro}</SectionTitle>
                         <TierCards tiers={s.warranty.tiers} />
                     </div>
                 </section>
@@ -76,22 +76,22 @@ export default async function SystemPage({ params }) {
 
             <section className="dl-sec dl-sec--slate">
                 <div className="global-container">
-                    <SectionTitle light tagline="How it is installed" title="The 5-Step Commercial Restoration Protocol" />
+                    <SectionTitle light tagline="How it is installed" title="Five steps from inspection to handover" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
             </section>
 
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
-                    <SectionTitle tagline="Direct Answers" title={`${s.name}: Questions From Facility Managers`} />
+                    <SectionTitle tagline="Common questions" title={`${s.name}: common questions`} />
                     <Faq items={s.faqs} />
                 </div>
             </section>
 
             <section className="dl-sec">
                 <div className="global-container">
-                    <SectionTitle tagline="Other systems" title="Compare fluid-applied systems" />
-                    <LinkCards items={SYSTEMS.filter((x) => x.slug !== s.slug).map((x) => ({ href: `/systems/${x.slug}/`, code: x.standard, title: x.name, text: x.card, more: "System specification" }))} />
+                    <SectionTitle tagline="Other systems" title="Compare the other coating systems" />
+                    <LinkCards items={SYSTEMS.filter((x) => x.slug !== s.slug).map((x) => ({ href: `/systems/${x.slug}/`, code: x.standard, title: x.name, text: x.card, more: "See the system" }))} />
                 </div>
             </section>
             <CtaBand />

@@ -17,22 +17,22 @@ export const metadata = meta({
 export default function Substrates() {
     return (
         <>
-            <JsonLd data={graph(breadcrumbSchema([{ name: "Substrates", path }]))} />
-            <PageHero crumbs={[{ name: "Substrates", path }]} eyebrow="Substrate & Coating System Selector Grid" h1="Tailored Formulations for Every Commercial Deck"
-                sub="Each Illinois roof type fails in its own way. The restoration protocol starts from the substrate: its failure mechanisms, its adhesion chemistry and the system that bonds to it." image="tpo-crew" />
+            <JsonLd data={graph(breadcrumbSchema([{ name: "Roof Types", path }]))} />
+            <PageHero crumbs={[{ name: "Roof Types", path }]} eyebrow="Roof types we restore" h1="Commercial Roof Types We Restore in Illinois"
+                sub="Every roof type fails in its own way. Pick yours to see what usually goes wrong and how we fix it." image="tpo-crew" />
             <section className="dl-sec">
                 <div className="global-container">
-                    <SectionTitle tagline="Diagnose by substrate" title="Pick your roof type" />
+                    <SectionTitle tagline="Start with your roof" title="Pick your roof type" />
                     <Selector label="Roof substrates" items={SUBSTRATES.map((s) => ({
                         id: s.slug, label: s.name, sub: s.short,
                         body: (
                             <div className="dl-sel__body">
                                 <div className="dl-sel__img"><img src={`/img/${s.image}-800.webp`} alt="" width="800" height="533" loading="lazy" /></div>
                                 <div className="dl-sel__pair">
-                                    <div className="dl-sel__block is-problem"><span className="dl-sel__k">Primary problem</span><p>{s.problem}</p></div>
-                                    <div className="dl-sel__block is-fix"><span className="dl-sel__k">Engineered solution</span><p>{s.solution}</p></div>
+                                    <div className="dl-sel__block is-problem"><span className="dl-sel__k">What goes wrong</span><p>{s.problem}</p></div>
+                                    <div className="dl-sel__block is-fix"><span className="dl-sel__k">How we fix it</span><p>{s.solution}</p></div>
                                 </div>
-                                <Link href={`/substrates/${s.slug}/`} className="dl-btn dl-btn--dark">{s.name} diagnostics &amp; protocol →</Link>
+                                <Link href={`/substrates/${s.slug}/`} className="dl-btn dl-btn--dark">More about {s.name.toLowerCase()} roofs →</Link>
                             </div>
                         ),
                     }))} />

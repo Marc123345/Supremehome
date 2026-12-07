@@ -28,7 +28,7 @@ export default function Footer() {
                             </ul>
                         </div>
                         <div>
-                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Substrates</h3>
+                            <h3 className="mb-4 font-display text-[1.6rem] uppercase leading-none">Roof Types</h3>
                             <ul className="space-y-1">
                                 {FOOTER_SUBSTRATES.map((i) => <li key={i.href}><Link href={i.href} className={`${link} text-white/85 hover:text-white`}>{i.label}</Link></li>)}
                             </ul>

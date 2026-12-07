@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation"
 //  - Reading progress bar under the header
 const QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)"
 const TARGETS = [
-    ".dl-sec .dl-eyebrow", ".dl-sec .dl-h2", ".dl-card", ".dl-index > li", ".dl-spine > li",
+    ".dl-sec .dl-eyebrow", ".dl-sec .dl-h2", ".dl-card", ".dl-index > li", ".dl-linklist > li", ".dl-spine > li",
     ".dl-trust__item", ".dl-faq", ".dl-table-wrap", ".dl-form", ".dl-calc", "[data-reveal]",
 ].join(",")
 

@@ -42,18 +42,18 @@ export default function Calculator() {
         <div className="dl-calc">
             <div className="dl-calc__inputs">
                 <div className="dl-field">
-                    <label className="dl-legend" htmlFor="sq-text">Commercial Roof Footprint (sq. ft.)</label>
+                    <label className="dl-legend" htmlFor="sq-text">Roof size (sq. ft.)</label>
                     <div className="dl-sqft">
                         <input id="sq-text" className="dl-input mono" inputMode="numeric" value={sqText} onChange={(e) => fromText(e.target.value)} onBlur={() => setSqText(sq.toLocaleString("en-US"))} style={{ maxWidth: 180 }} />
-                        <span style={{ fontSize: 14, color: "#475569" }}>Range 5,000 – 500,000</span>
+                        <span style={{ fontSize: 14, color: "#475569" }}>5,000 to 500,000</span>
                     </div>
-                    <input type="range" className="dl-range" min={MIN} max={MAX} step={1000} value={sq} onChange={(e) => fromRange(+e.target.value)} aria-label="Roof footprint slider" />
+                    <input type="range" className="dl-range" min={MIN} max={MAX} step={1000} value={sq} onChange={(e) => fromRange(+e.target.value)} aria-label="Roof size" />
                 </div>
-                <Choices legend="Existing Substrate Type" name="substrate" options={SUBSTRATE_OPTIONS} value={substrate} onChange={setSubstrate} />
-                <Choices legend="Ponding Water / Condition Assessment" name="ponding" options={PONDING_OPTIONS} value={ponding} onChange={setPonding} />
-                <Choices legend="Target Service Life Specification" name="warranty" options={WARRANTY_OPTIONS} value={warranty} onChange={setWarranty} />
+                <Choices legend="What is the roof made of?" name="substrate" options={SUBSTRATE_OPTIONS} value={substrate} onChange={setSubstrate} />
+                <Choices legend="How much water pools after rain?" name="ponding" options={PONDING_OPTIONS} value={ponding} onChange={setPonding} />
+                <Choices legend="How long does it need to last?" name="warranty" options={WARRANTY_OPTIONS} value={warranty} onChange={setWarranty} />
                 <div className="dl-field" style={{ marginBottom: 0 }}>
-                    <label className="dl-legend" htmlFor="region">Regional Facility Location</label>
+                    <label className="dl-legend" htmlFor="region">Where is the building?</label>
                     <select id="region" className="dl-select" value={region} onChange={(e) => setRegion(e.target.value)}>
                         {REGION_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                     </select>
@@ -61,22 +61,22 @@ export default function Calculator() {
             </div>
 
             <div className="dl-calc__out" aria-live="polite">
-                <div className="dl-out__label">Estimated Restoration Investment Range</div>
+                <div className="dl-out__label">Restoration, estimated</div>
                 <div className="dl-out__val dl-out__val--amber">{usd(r.restorationRange[0])} – {usd(r.restorationRange[1])}</div>
-                <div className="dl-out__label">Projected Tear-Off &amp; Replacement Cost</div>
+                <div className="dl-out__label">Tear-off and replacement, estimated</div>
                 <div className="dl-out__val">{usd(r.tearOffRange[0])} – {usd(r.tearOffRange[1])}</div>
                 <div className="dl-out__row">
-                    <div className="dl-out__label">Estimated Cost Difference</div>
-                    <div className="dl-out__val">{r.capitalAvoidancePercent}% <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>lower than the tear-off estimate</span></div>
+                    <div className="dl-out__label">Estimated savings</div>
+                    <div className="dl-out__val">{r.capitalAvoidancePercent}% <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>less than the tear-off estimate</span></div>
                 </div>
                 <div className="dl-out__row">
-                    <div className="dl-out__label">Estimated Waste Kept Out of Landfill</div>
-                    <div className="dl-out__val">{r.tonsDiverted.toLocaleString("en-US")} tons <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>of solid C&amp;D waste</span></div>
+                    <div className="dl-out__label">Roofing waste kept out of landfill</div>
+                    <div className="dl-out__val">{r.tonsDiverted.toLocaleString("en-US")} tons <span style={{ fontSize: 14, color: "#94A3B8", fontWeight: 400 }}>of construction waste</span></div>
                 </div>
                 <p style={{ fontSize: 13, lineHeight: 1.65, color: "#94A3B8", margin: "0 0 20px" }}>
                     Rough planning estimates based on typical Illinois ranges, not a quote, offer or guarantee of cost or savings. Actual pricing depends on the on-site survey, core cuts, detailing and the final specification. Tax treatment is for your CPA to confirm.
                 </p>
-                <CtaButton className="dl-btn dl-btn--amber">Validate With an On-Site Audit</CtaButton>
+                <CtaButton className="dl-btn dl-btn--amber">Get an exact price: book a roof audit</CtaButton>
             </div>
         </div>
     )

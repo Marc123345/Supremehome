@@ -18,17 +18,17 @@ export default function Systems() {
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Systems", path }]))} />
-            <PageHero crumbs={[{ name: "Systems", path }]} eyebrow="Fluid-Applied Restoration Systems" h1="Commercial Roof Coating Systems for Illinois Facilities"
-                sub="Every system is specified after an infrared moisture survey and core cuts, matched to the substrate, ponding condition and service life the facility needs." image="spray-silicone" />
+            <PageHero crumbs={[{ name: "Systems", path }]} eyebrow="Coating systems" h1="Commercial Roof Coating Systems for Illinois Facilities"
+                sub="We choose the system after an infrared moisture survey and core samples, matched to your roof type, how much water pools on it and how long it needs to last." image="spray-silicone" />
             <section className="dl-sec">
                 <div className="global-container">
                     <SectionTitle tagline="Choose by chemistry" title="Silicone, acrylic, polyurethane and spray foam" />
-                    <LinkCards items={SYSTEMS.map((s) => ({ href: `/systems/${s.slug}/`, code: s.standard, title: s.name, text: s.card, image: s.image, more: "System specification" }))} />
+                    <LinkCards items={SYSTEMS.map((s) => ({ href: `/systems/${s.slug}/`, code: s.standard, title: s.name, text: s.card, image: s.image, more: "See the system" }))} />
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
-                    <SectionTitle tagline="Restoration vs. replacement" title="Protect Facility Capital: Fluid-Applied Restoration vs. Complete Membrane Replacement" />
+                    <SectionTitle tagline="Restoration vs. replacement" title="Restore the roof you have for a fraction of the cost of a new one" />
                     <CapexCompare />
                 </div>
             </section>

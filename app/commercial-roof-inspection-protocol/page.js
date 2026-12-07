@@ -25,29 +25,29 @@ export default function InspectionProtocol() {
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Commercial Roof Inspection Protocol", path }]), faqSchema(FAQS, path))} />
-            <PageHero crumbs={[{ name: "Commercial Roof Inspection Protocol", path }]} eyebrow="Path B · Long-Term Asset Restoration Assessment" h1="Commercial Roof Inspection & Restoration Feasibility Protocol"
-                sub="A documented audit that tells facility directors whether a roof can be restored, what it will take, and how restoration compares with tear-off over a 10- to 20-year horizon." image="inspector-roof" />
+            <PageHero crumbs={[{ name: "Commercial Roof Inspection Protocol", path }]} eyebrow="Roof assessment" h1="Commercial Roof Inspection: Can Your Roof Be Restored?"
+                sub="A documented inspection that tells you whether your roof can be restored, what it will take, and how restoring compares with replacing over 10 to 20 years." image="inspector-roof" />
             <section className="dl-sec">
                 <div className="global-container">
                     <div className="dl-split">
                         <div>
-                            <SectionTitle tagline="What the audit covers" title="Diagnostics before specification" />
+                            <SectionTitle tagline="What we check" title="We diagnose before we prescribe" />
                             <Checks items={[
-                                ["Roof History & Drawings", "Building age, roof installation date, prior repairs, warranty documents and drawings are reviewed so findings can be compared with the original roof assembly."],
-                                ["Infrared Moisture Survey", "FLIR aerial or handheld thermal imaging maps wet insulation across the roof, with each anomaly marked for core verification."],
-                                ["ASTM Core Cut Sampling", "Physical cores confirm the roof assembly, number of layers, insulation type and moisture content, and are patched the same day."],
-                                ["Substrate Condition Survey", "Seams, flashings, fasteners, drains, curbs and parapets are inspected and photographed; adhesion test patches are scheduled where coating is likely."],
-                                ["Ponding Water Mapping", "Low areas and structural deflections that hold water beyond 48 hours are recorded, since they drive system selection and price."],
+                                ["Roof history and drawings", "We review the building's age, when the roof went on, earlier repairs, warranties and drawings, so we can compare what we find with the original roof."],
+                                ["Infrared moisture survey", "Thermal cameras, handheld or by drone, map wet insulation across the roof. Every suspect area is marked for a core sample."],
+                                ["Core samples", "Small core samples confirm what the roof is made of, how many layers it has and whether the insulation is wet. We patch every core the same day."],
+                                ["Seams, flashings and details", "We inspect and photograph seams, flashings, fasteners, drains, curbs and walls, and schedule adhesion test patches where a coating is likely."],
+                                ["Where water pools", "We record the low spots that hold water for more than 48 hours, because they affect which system we recommend and what it costs."],
                             ]} />
                         </div>
                         <div>
-                            <SectionTitle tagline="What you receive" title="The written feasibility report" />
+                            <SectionTitle tagline="What you get" title="A written report you can act on" />
                             <Checks items={[
-                                ["Moisture Map", "Roof plan showing wet areas, core locations and square footage of insulation to be replaced."],
-                                ["Restoration Feasibility", "A clear recommendation: restore, repair and monitor, or replace, with the reasons for that call."],
-                                ["System Specification", "Recommended coating system, primers, reinforcement details and dry-mil thickness for the target service life."],
-                                ["Budget Model", "Restoration vs. tear-off cost ranges with Section 179 / Treas. Reg. § 1.263(a)-3 notes for your CPA."],
-                                ["Photo Log", "Dated photographs of observed deficiencies for asset management records."],
+                                ["Moisture map", "A roof plan showing wet areas, core locations and how much insulation needs replacing."],
+                                ["A clear recommendation", "Restore, repair and monitor, or replace, with the reasons for that call."],
+                                ["The right system and thickness", "The coating system, primers, reinforcement and thickness we recommend for the service life you need."],
+                                ["Cost comparison", "Cost ranges for restoring vs. replacing, with tax notes for your CPA (Section 179 and Treas. Reg. § 1.263(a)-3)."],
+                                ["Photo log", "Dated photos of every problem we found, for your building records."],
                             ]} />
                         </div>
                     </div>
@@ -55,13 +55,13 @@ export default function InspectionProtocol() {
             </section>
             <section className="dl-sec dl-sec--slate">
                 <div className="global-container">
-                    <SectionTitle light tagline="After the audit" title="The 5-Step Commercial Restoration Protocol" />
+                    <SectionTitle light tagline="After the audit" title="Five steps from inspection to handover" />
                     <ProtocolSteps steps={PROTOCOL} />
                 </div>
             </section>
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
-                    <SectionTitle tagline="Direct Answers" title="Commercial Roof Audit Questions" />
+                    <SectionTitle tagline="Common questions" title="Roof audit questions" />
                     <Faq items={FAQS} />
                 </div>
             </section>

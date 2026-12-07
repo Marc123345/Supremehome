@@ -31,7 +31,7 @@ export default function CapexCompare({ defaultSize = 50000 }) {
                 <div className="dl-cost__head">
                     <div>
                         <p className="dl-cost__kicker">Installed cost per sq. ft.</p>
-                        <p className="dl-cost__title">Same roof, two very different price bands</p>
+                        <p className="dl-cost__title">Same roof, very different prices</p>
                     </div>
                     <div className="dl-cost__size">
                         <label htmlFor={id}>Roof size <output htmlFor={id}>{size.toLocaleString("en-US")} sq. ft.</output></label>
@@ -63,10 +63,10 @@ export default function CapexCompare({ defaultSize = 50000 }) {
 
                 <div className="dl-cost__result" aria-live="polite">
                     <p>
-                        At the middle of each range, restoring a <strong>{size.toLocaleString("en-US")} sq. ft.</strong> roof comes in about{" "}
+                        At the midpoint of each range, restoring a <strong>{size.toLocaleString("en-US")} sq. ft.</strong> roof comes in about{" "}
                         <strong className="dl-cost__big">{money(tMid - rMid)} lower</strong>, roughly <strong>{lessPct}% less</strong> than tearing it off.
                     </p>
-                    <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-link">Model your exact roof <ArrowRight size={15} aria-hidden="true" /></Link>
+                    <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-link">Estimate your roof <ArrowRight size={15} aria-hidden="true" /></Link>
                 </div>
             </div>
 
@@ -83,10 +83,10 @@ export default function CapexCompare({ defaultSize = 50000 }) {
                     )
                 })}
                 <Link href="/illinois-commercial-roof-cost-calculator/" className="dl-vs__card dl-vs__cta" data-reveal>
-                    <span className="dl-vs__cta-k">Cap-Ex calculator</span>
+                    <span className="dl-vs__cta-k">Cost calculator</span>
                     <span className="dl-vs__cta-h">See the numbers for your roof</span>
-                    <span className="dl-vs__cta-p">Size, substrate, ponding and county, in under a minute.</span>
-                    <span className="dl-vs__cta-go">Launch calculator <ArrowRight size={16} aria-hidden="true" /></span>
+                    <span className="dl-vs__cta-p">Enter your roof size, type and location. It takes about a minute.</span>
+                    <span className="dl-vs__cta-go">Open the calculator <ArrowRight size={16} aria-hidden="true" /></span>
                 </Link>
             </div>
 

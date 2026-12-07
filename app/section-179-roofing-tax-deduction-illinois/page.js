@@ -24,26 +24,26 @@ export default function Section179() {
     return (
         <>
             <JsonLd data={graph(breadcrumbSchema([{ name: "Section 179 Roofing Tax Deduction", path }]), faqSchema(FAQS, path))} />
-            <PageHero crumbs={[{ name: "Section 179 Roofing Tax Deduction", path }]} eyebrow="Federal Tax Frameworks · Treas. Reg. § 1.263(a)-3 · IRC Section 179" h1="Section 179 & Repair Expensing for Illinois Commercial Roofs"
-                sub="Why a fluid-applied restoration is frequently treated differently from a full replacement for federal tax purposes, and what to bring to your CPA." image="analytics" />
+            <PageHero crumbs={[{ name: "Section 179 Roofing Tax Deduction", path }]} eyebrow="Tax treatment · To review with your CPA" h1="Section 179 & Repair Expensing for Illinois Commercial Roofs"
+                sub="Why a roof coating is often treated differently from a full replacement for federal taxes, and what to bring to your CPA." image="analytics" />
             <section className="dl-sec">
                 <div className="global-container">
                     <p className="dl-footnote" style={{ marginTop: 0, marginBottom: 36 }}>{CPA_DISCLAIMER}</p>
                     <div className="dl-split">
                         <div>
-                            <SectionTitle tagline="Restoration" title="Repair and maintenance treatment" />
+                            <SectionTitle tagline="Restoration" title="How a restoration may be treated" />
                             <Checks items={[
                                 ["Tangible Property Regulations", "Treas. Reg. § 1.263(a)-3 requires capitalization only when work betters, restores or adapts the building structure. Maintaining an existing roof membrane is frequently treated as a deductible repair."],
-                                ["Year 1 Deduction", "When the work qualifies as a repair, the full project cost can be deducted in the year it is incurred rather than depreciated."],
-                                ["Facts Matter", "The scope of work, the share of the roof affected and the condition of the roof before the project all affect the classification."],
+                                ["Deducted in year one", "If the work counts as a repair, the full cost can be deducted in the year you pay for it instead of being depreciated."],
+                                ["The details decide it", "What the work includes, how much of the roof it covers and the roof's condition beforehand all affect how it is classified."],
                             ]} />
                         </div>
                         <div>
-                            <SectionTitle tagline="Replacement" title="Capital improvement treatment" />
+                            <SectionTitle tagline="Replacement" title="How a replacement is usually treated" />
                             <Checks items={[
-                                ["39-Year MACRS", "A full replacement is generally a capital improvement to nonresidential real property, depreciated straight-line over 39 years."],
+                                ["39-year depreciation", "A full replacement is generally a capital improvement to nonresidential real property, depreciated straight-line over 39 years."],
                                 ["IRC Section 179", "Roofs on nonresidential buildings can qualify as Section 179 property, allowing accelerated expensing up to the annual dollar limit and subject to phase-out and business income limits."],
-                                ["Bonus Depreciation", "Other accelerated methods may apply depending on the tax year and property classification. Your CPA will compare options."],
+                                ["Bonus depreciation", "Other accelerated methods may apply depending on the tax year and property classification. Your CPA will compare options."],
                             ]} />
                         </div>
                     </div>
@@ -51,11 +51,11 @@ export default function Section179() {
             </section>
             <section className="dl-sec dl-sec--concrete">
                 <div className="global-container">
-                    <SectionTitle tagline="Direct Answers" title="Roof Coating Tax Questions" />
+                    <SectionTitle tagline="Common questions" title="Roof coating tax questions" />
                     <Faq items={FAQS} />
                 </div>
             </section>
-            <CtaBand title="Get the documentation your CPA needs." text="A written scope, moisture map and itemized budget give your CPA the facts needed to classify the project." />
+            <CtaBand title="Give your CPA the facts." text="Our written scope, moisture map and itemized budget give your CPA what they need to classify the project." />
         </>
     )
 }

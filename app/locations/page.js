@@ -31,9 +31,9 @@ export default function Locations() {
                                 <dl className="dl-sel__facts">
                                     <div><dt>Common roof types</dt><dd>{l.substrates}</dd></div>
                                     <div><dt>Climate &amp; site challenges</dt><dd>{l.friction}</dd></div>
-                                    <div><dt>Local regulatory &amp; environmental notes</dt><dd>{l.anchors}</dd></div>
+                                    <div><dt>Local rules &amp; costs</dt><dd>{l.anchors}</dd></div>
                                 </dl>
-                                <Link href={`/locations/${l.slug}/`} className="dl-btn dl-btn--dark">{l.name} market profile →</Link>
+                                <Link href={`/locations/${l.slug}/`} className="dl-btn dl-btn--dark">More about {l.name} →</Link>
                             </div>
                         ),
                     }))} />

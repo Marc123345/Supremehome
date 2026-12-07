@@ -9,7 +9,7 @@ export default function StickyBar() {
     return (
         <div className="dl-mbar" role="region" aria-label="Quick contact">
             <a href={site.phoneHref} className="dl-mbar__call"><Phone size={17} aria-hidden="true" /> Call Now</a>
-            <button type="button" className="dl-mbar__audit" onClick={openIntake}>Request Site Audit</button>
+            <button type="button" className="dl-mbar__audit" onClick={openIntake}>Book a Roof Audit</button>
         </div>
     )
 }

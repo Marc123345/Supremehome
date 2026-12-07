@@ -25,7 +25,7 @@ export function SpecCards({ spec }) {
                                 <span className="dl-spec__method">{method}</span>
                             </div>
                             <p className="dl-spec__value">{hasTypical ? typ : min}</p>
-                            <p className="dl-spec__caption">{hasTypical ? "Typical high-solids product range" : "ASTM D6083 published minimum"}</p>
+                            <p className="dl-spec__caption">{hasTypical ? "Typical high-solids product range" : "ASTM D6083 minimum"}</p>
                             {gauge && (
                                 <div className="dl-spec__gauge" aria-hidden="true">
                                     <span className="dl-spec__band" style={{ left: pc(t.length > 1 ? t[0] : 0), width: pc(t.length > 1 ? t[1] - t[0] : t[0]) }} />
@@ -46,7 +46,8 @@ export function SpecCards({ spec }) {
 
 // Dry-film-thickness tiers as three cards with a thickness bar. tiers: [label, text]
 export function TierCards({ tiers }) {
-    const mils = tiers.map(([, d]) => Math.max(...nums(d).filter((n) => n < 100).slice(0, 2)))
+    const milsText = tiers.map(([, d]) => d.match(/(\d+(?: to \d+)?) dry mils/i)?.[1] || String(nums(d)[0]))
+    const mils = milsText.map((t) => Math.max(...nums(t)))
     const top = Math.max(...mils)
     return (
         <ol className="dl-tiers">
@@ -57,7 +58,7 @@ export function TierCards({ tiers }) {
                         <span className="dl-tiers__years"><strong>{years}</strong> yr</span>
                         <h3>{label}</h3>
                         <div className="dl-tiers__bar" aria-hidden="true"><span style={{ width: `${(mils[i] / top) * 100}%` }} /></div>
-                        <p className="dl-tiers__mils"><strong>{d.match(/(\d+(?: to \d+)?) Dry Mils/)?.[1] || mils[i]}</strong> dry mils minimum</p>
+                        <p className="dl-tiers__mils"><strong>{milsText[i]}</strong> dry mils minimum</p>
                         <p className="dl-tiers__text">{d}</p>
                     </li>
                 )

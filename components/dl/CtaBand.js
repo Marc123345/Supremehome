@@ -2,7 +2,7 @@ import CtaButton from "./CtaButton"
 import { site } from "@/lib/site"
 
 // FinalCta: the one full-accent band on a page.
-export default function CtaBand({ title = "Get a documented roof condition audit before you budget a tear-off.", text = "Infrared moisture survey, core cuts, substrate diagnosis and a written restoration vs. replacement comparison for your facility." }) {
+export default function CtaBand({ title = "Know what your roof needs before you budget a tear-off.", text = "We scan for hidden moisture, take core samples and give you a written comparison of restoring vs. replacing your roof." }) {
     return (
         <section className="bg-[var(--accent)] py-12 text-white lg:py-14">
             <div className="shell">
