@@ -41,6 +41,11 @@ export default function SiteMap() {
                         </div>
                     ))}
                 </div>
+                <div className="shell mt-12">
+                    <p className="border-t border-[var(--border)] pt-6 text-[1rem] text-[var(--text-muted)]">
+                        For search engines: <a href="/sitemap.xml" className="font-[600] text-[var(--accent)] underline underline-offset-4">XML sitemap (sitemap.xml)</a>
+                    </p>
+                </div>
             </section>
         </>
     )
