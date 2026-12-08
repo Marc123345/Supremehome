@@ -53,7 +53,7 @@ export default function Footer() {
                     <div>
                         <p>© {year} {site.name}. All rights reserved.</p>
                         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                            {LEGAL_LINKS.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-[32px] items-center underline underline-offset-4 hover:text-white">{l.label}</Link></li>)}
+                            {[...LEGAL_LINKS, { href: "/site-map/", label: "Sitemap" }].map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-[32px] items-center underline underline-offset-4 hover:text-white">{l.label}</Link></li>)}
                         </ul>
                     </div>
                     <p className="leading-[1.6] lg:text-right">

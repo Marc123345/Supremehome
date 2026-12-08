@@ -10,6 +10,7 @@ export default function sitemap() {
         "/locations/", ...LOCATIONS.map((l) => `/locations/${l.slug}/`),
         "/commercial-roof-inspection-protocol/", "/section-179-roofing-tax-deduction-illinois/", "/contact/",
         "/projects/", "/blog/", ...POSTS.map((p) => `/blog/${p.slug}/`),
+        "/site-map/",
     ]
     return paths.map((p) => ({ url: site.url + p, changeFrequency: "monthly", priority: p === "/" ? 1 : 0.7 }))
 }
