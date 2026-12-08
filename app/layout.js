@@ -13,6 +13,7 @@ export const metadata = {
     description: "Fluid-applied commercial and industrial roof restoration across Illinois: silicone, acrylic and polyurethane systems, infrared moisture surveys and core-cut verification before any coating.",
     robots: site.launched ? undefined : { index: false, follow: true },
     formatDetection: { telephone: false },
+    verification: { google: "spG5PCfd-VL6qslYTdEL7rYaUWIadOpmblsorl-TI2I" },
 }
 
 export const viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 }
